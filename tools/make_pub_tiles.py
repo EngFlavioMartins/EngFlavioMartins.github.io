@@ -368,7 +368,6 @@ if __name__ == "__main__":
     poincare(args.workspace)
     truss()
     leapfrog()
-    hybrid()
     wind_farm()
     entrainment()
     plate_mode()

@@ -4,29 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Journal articles, preprints, conference papers and reports by Flavio A. C. Martins." />
-    <meta name="theme-color" content="#0b0e10" />
+    <meta name="theme-color" content="#191d19" />
     <title>Publications · Flavio A. C. Martins</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261025" />
-    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=20261222-art" />
+    <script src="/assets/site.js?v=20261222" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- site:header -->
-    <div class="hero-band">
-      <header class="site-header">
-        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img class="wordmark-mark" src="/assets/logo.svg" width="40" height="40" alt="FM logo" /><span>Flavio Martins</span></a>
-        <nav class="site-nav" aria-label="Primary navigation"><a href="/cv/">CV</a><a href="/publications/" aria-current="page">Publications</a></nav>
+    <div class="hero-band publications">
+      <picture class="panorama">
+        <source media="(max-width: 640px)" srcset="/assets/hero/facchinetti-lagoa-1200.webp">
+        <img src="/assets/hero/facchinetti-lagoa-2400.webp" width="2400" height="777" fetchpriority="high"
+             alt="Lagoa Rodrigo de Freitas in Rio de Janeiro at sunset, painted by Nicola Facchinetti">
+      </picture>
+      <header class="site-header shell">
+        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img src="/assets/logo.svg" width="42" height="42" alt="FM"><span>Flavio Martins</span></a>
+        <nav class="site-nav" aria-label="Primary navigation"><a href="/">Research</a><a href="/publications/" aria-current="page">Publications</a><a href="/cv/">CV</a></nav>
       </header>
       <section class="page-intro shell">
         <div>
           <h1>Publications</h1>
-          <p class="page-lede">22 publications: journal articles, preprints, conference papers and reports, newest first in each group.</p>
+          <p class="page-lede">Journal articles, preprints, conference contributions and technical reports.</p>
         </div>
         <div class="page-actions"><a class="button button-primary" href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar ↗</a><a class="button button-ghost" href="https://orcid.org/0000-0002-1374-5760" rel="noreferrer">ORCID ↗</a></div>
       </section>
+      <div class="shell art-credit">
+        <a href="/assets/hero/facchinetti-lagoa-2400.webp" aria-label="View the full painting by Nicola Facchinetti">
+          <i>Lagoa Rodrigo de Freitas</i>, c. 1884 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
     <!-- /site:header -->
 
@@ -37,19 +47,17 @@
         <h2 id="journal-heading">Journal articles <span>7</span></h2>
         <ol class="pub-list" role="list">
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/openonda.webp?v=2" width="160" height="100" loading="lazy" alt="Hybrid finite-volume and vortex-particle wake simulation around a cube" />
+            <span class="year">2026</span>
             <div class="pub-body">
-              <p class="pub-label">2026 · Journal article · Accepted</p>
-              <h3><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">OpenONDA: A Python Interface for In-Line Control of OpenFOAM Solvers</a></h3>
-              <p class="pub-authors"><strong>Flavio A. C. Martins</strong></p>
-              <p class="pub-meta">OpenFOAM Journal</p>
-              <p class="pub-links"><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">Code ↗</a></p>
+              <h3><a href="https://doi.org/10.51560/ofj.v6.151" rel="noreferrer">OpenONDA: A Python Interface for In-Line Control of OpenFOAM Solvers</a></h3>
+              <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, Alexander van Zuijlen, Carlos S. Ferreira</p>
+              <p class="pub-meta">OpenFOAM Journal, 6, 187–206 · DOI 10.51560/ofj.v6.151</p>
+              <p class="pub-links"><a href="https://doi.org/10.51560/ofj.v6.151" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">Code ↗</a></p>
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/regenerative-wakes.webp?v=2" width="160" height="100" loading="lazy" alt="Wake of a rotor with four wing strips: velocity-deficit planes and streamlines" />
+            <span class="year">2025</span>
             <div class="pub-body">
-              <p class="pub-label">2025 · Journal article</p>
               <h3><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Proof of Concept for Multirotor Systems with Vortex-Generating Modes for Regenerative Wind Energy: A Study Based on Numerical Simulations and Experimental Data</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, C. S. Ferreira</p>
               <p class="pub-meta">Wind Energy Science, 10, 41–58 · DOI 10.5194/wes-10-41-2025</p>
@@ -57,9 +65,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/coherent-structure-colouring.webp?v=2" width="160" height="100" loading="lazy" alt="Measured particle tracks behind an Ahmed body coloured by coherent-structure colouring" />
+            <span class="year">2021</span>
             <div class="pub-body">
-              <p class="pub-label">2021 · Journal article</p>
               <h3><a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Detection of Vortical Structures in Sparse Lagrangian Data Using Coherent-Structure Colouring</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, A. Sciacchitano, D. E. Rival</p>
               <p class="pub-meta">Experiments in Fluids, 62(4), 69 · DOI 10.1007/s00348-021-03135-5</p>
@@ -67,9 +74,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/truss-sizing.webp?v=2" width="160" height="100" loading="lazy" alt="The sized 37-member truss coloured by stress over admissible stress" />
+            <span class="year">2019</span>
             <div class="pub-body">
-              <p class="pub-label">2019 · Journal article</p>
               <h3><a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">A Linear Approach for Sizing Optimization of Isostatic Trussed Structures Subjected to External and Self-Weight Loads</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, J. P. J. Avila, M. A. da Silva</p>
               <p class="pub-meta">International Journal of Steel Structures, 19(4), 1146–1157 · DOI 10.1007/s13296-018-0194-8</p>
@@ -77,9 +83,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/vortex-induced-vibration.webp?v=2" width="160" height="100" loading="lazy" alt="Vortex cores shed behind an elastically mounted cylinder" />
+            <span class="year">2019</span>
             <div class="pub-body">
-              <p class="pub-label">2019 · Journal article</p>
               <h3><a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Effects of the Reynolds Number and Structural Damping on Vortex-Induced Vibrations of an Elastically-Mounted Rigid Cylinder</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, J. P. J. Avila</p>
               <p class="pub-meta">International Journal of Mechanical Sciences, 156, 235–249 · DOI 10.1016/j.ijmecsci.2019.03.024</p>
@@ -87,9 +92,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/viv-3d.webp?v=2" width="160" height="100" loading="lazy" alt="Vortex street behind an elastically mounted cylinder, one phase of its oscillation" />
+            <span class="year">2019</span>
             <div class="pub-body">
-              <p class="pub-label">2019 · Journal article</p>
               <h3><a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Three-Dimensional CFD Analysis of Damping Effects on Vortex-Induced Vibrations of 2DOF Elastically-Mounted Circular Cylinders</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, J. P. J. Avila</p>
               <p class="pub-meta">Marine Structures, 65, 12–31 · DOI 10.1016/j.marstruc.2019.01.005</p>
@@ -97,9 +101,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/three-body.webp?v=2" width="160" height="100" loading="lazy" alt="Earth–Moon effective-potential landscape with an orbit" />
+            <span class="year">2018</span>
             <div class="pub-body">
-              <p class="pub-label">2018 · Journal article</p>
               <h3><a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Mecânica Celeste e a Teoria dos Sistemas Dinâmicos: Uma Revisão do Problema Circular Restrito de Três Corpos</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. Zanotello</p>
               <p class="pub-meta">Revista Brasileira de Ensino de Física, 40(2), e2310 · DOI 10.1590/1806-9126-rbef-2017-0174</p>
@@ -112,9 +115,8 @@
         <h2 id="preprint-heading">Preprints <span>2</span></h2>
         <ol class="pub-list" role="list">
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/vortex-leapfrog.webp?v=2" width="160" height="100" loading="lazy" alt="Paths of two vortex pairs leapfrogging, from point-vortex dynamics" />
+            <span class="year">2026</span>
             <div class="pub-body">
-              <p class="pub-label">2026 · Preprint</p>
               <h3><a href="https://arxiv.org/abs/2601.06942" rel="noreferrer">Toward Meshless Turbulent Flow Simulation: LES-Integrated Vortex Particle Method</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, C. S. Ferreira</p>
               <p class="pub-meta">arXiv:2601.06942</p>
@@ -122,9 +124,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/voronoi-coherence.webp?v=2" width="160" height="100" loading="lazy" alt="Voronoi cells of double-gyre tracers coloured by coherence" />
+            <span class="year">2021</span>
             <div class="pub-body">
-              <p class="pub-label">2021 · Preprint</p>
               <h3><a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">A Voronoi-Tessellation-Based Approach for Detection of Coherent Structures in Sparsely-Seeded Flows</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, D. E. Rival</p>
               <p class="pub-meta">arXiv:2103.09884</p>
@@ -137,9 +138,8 @@
         <h2 id="conference-heading">Conference papers and talks <span>9</span></h2>
         <ol class="pub-list" role="list">
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/hybrid-grid.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: a near-body grid around a square body and a particle wake" />
+            <span class="year">2026</span>
             <div class="pub-body">
-              <p class="pub-label">2026 · Conference paper</p>
               <h3><a href="https://doi.org/10.1088/1742-6596/3224/4/042069" rel="noreferrer">Toward a 3D Hybrid Vortex Particle–Grid Approach for External Flows</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, D. A. von Terzi</p>
               <p class="pub-meta">Journal of Physics: Conference Series, 3224(4), 042069 · DOI 10.1088/1742-6596/3224/4/042069</p>
@@ -147,9 +147,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/wind-farm.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: wake deficits behind a farm of multirotor systems, top view" />
+            <span class="year">2024</span>
             <div class="pub-body">
-              <p class="pub-label">2024 · Conference paper</p>
               <h3><a href="https://doi.org/10.1088/1742-6596/2767/7/072006" rel="noreferrer">Numerical Investigation of Atmospheric Boundary Layer Control in Wind Farms with Multirotor Systems</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, C. S. Ferreira, A. van Zuijlen</p>
               <p class="pub-meta">Journal of Physics: Conference Series, 2767(7), 072006 · DOI 10.1088/1742-6596/2767/7/072006</p>
@@ -157,9 +156,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/entrainment.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: turbine wakes in a boundary layer, with streamlines bending down into them" />
+            <span class="year">2024</span>
             <div class="pub-body">
-              <p class="pub-label">2024 · Conference paper</p>
               <h3><a href="https://doi.org/10.1088/1742-6596/2767/9/092107" rel="noreferrer">Enhancing Wind Farm Efficiency Through Active Control of the Atmospheric Boundary Layer’s Vertical Entrainment of Momentum</a></h3>
               <p class="pub-authors">C. S. Ferreira, D. Bensason, T. J. Broertjes, A. Sciacchitano, <strong>Flavio A. C. Martins</strong>, A. G. Ajay</p>
               <p class="pub-meta">Journal of Physics: Conference Series, 2767(9), 092107 · DOI 10.1088/1742-6596/2767/9/092107</p>
@@ -167,9 +165,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/assimilation.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: a vortex field with sparse sensor positions" />
+            <span class="year">2022</span>
             <div class="pub-body">
-              <p class="pub-label">2022 · Conference paper</p>
               <h3>State-Observer-Based Data Assimilation for Real Flow Analysis: Integrating Computation and Measurement</h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, A. Alcântara, D. E. Rival</p>
               <p class="pub-meta">NATO Unclassified technical meeting, Kingston, Canada</p>
@@ -177,9 +174,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/viv-2dof.webp?v=2" width="160" height="100" loading="lazy" alt="Vortex street behind an elastically mounted cylinder, another phase of its oscillation" />
+            <span class="year">2018</span>
             <div class="pub-body">
-              <p class="pub-label">2018 · Conference paper</p>
               <h3><a href="https://uspdigital.usp.br/siicusp/siicPublicacao.jsp?codmnu=7210" rel="noreferrer">Three-Dimensional CFD Analysis of Damping Effects on Vortex-Induced Vibrations of 2DOF Cylinders</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, J. P. J. Avila</p>
               <p class="pub-meta">SIIC-USP, São Paulo, Brazil</p>
@@ -187,9 +183,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/plate-mode.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: a plate mode shape distorted by a damaged region" />
+            <span class="year">2018</span>
             <div class="pub-body">
-              <p class="pub-label">2018 · Conference paper</p>
               <h3><a href="https://proceedings.sbmac.org.br/sbmac/article/download/1878/1896" rel="noreferrer">Detection of Damage in Aerospace Structures Using Optimization Techniques on Impact Tests Results</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. A. da Silva, R. M. L. R. F. Brasil</p>
               <p class="pub-meta">Proceeding Series of the Brazilian Society of Computational and Applied Mathematics (CNMAC)</p>
@@ -197,9 +192,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/truss-topology.webp?v=2" width="160" height="100" loading="lazy" alt="A cantilever truss coloured by member axial force from a static solve" />
+            <span class="year">2017</span>
             <div class="pub-body">
-              <p class="pub-label">2017 · Conference paper</p>
               <h3><a href="https://doi.org/10.20906/cps/cilamce2017-0035" rel="noreferrer">Topology Optimization of 2D Trussed Structures</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. A. da Silva, R. M. L. R. F. Brasil</p>
               <p class="pub-meta">CILAMCE, São José dos Campos, Brazil · DOI 10.20906/cps/cilamce2017-0035</p>
@@ -207,9 +201,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/onera-m6.webp?v=2" width="160" height="100" loading="lazy" alt="ONERA M6 wing planform with spars and ribs, shaded by its first bending mode" />
+            <span class="year">2017</span>
             <div class="pub-body">
-              <p class="pub-label">2017 · Conference paper</p>
               <h3>Analysis of the Dynamic Response of the Internal Structure of the ONERA M6 Wing</h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. A. da Silva</p>
               <p class="pub-meta">IX Workshop in Dynamic Systems, São Paulo, Brazil</p>
@@ -217,9 +210,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/beam-mode.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: cantilever mode shapes and the shape with a crack" />
+            <span class="year">2017</span>
             <div class="pub-body">
-              <p class="pub-label">2017 · Conference paper</p>
               <h3>Identification of Damage in Aerospace Structures Using Optimization Techniques and Impact Tests</h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. A. da Silva</p>
               <p class="pub-meta">ASCE Engineering Mechanics Institute Conference, Rio de Janeiro, Brazil</p>
@@ -232,9 +224,8 @@
         <h2 id="report-heading">Technical and academic reports <span>4</span></h2>
         <ol class="pub-list" role="list">
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/transition.webp?v=2" width="160" height="100" loading="lazy" alt="Illustration: intermittency growing through a transitional boundary layer" />
+            <span class="year">2022</span>
             <div class="pub-body">
-              <p class="pub-label">2022 · Report</p>
               <h3>Calibration of Menter’s RANS γ-Model for Transonic, Transitional Flows</h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong> et al.</p>
               <p class="pub-meta">RivalLab / Pratt &amp; Whitney Canada (NDA-protected)</p>
@@ -242,9 +233,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/wing-ribs.webp?v=2" width="160" height="100" loading="lazy" alt="ONERA M6 wing planform with ribs of varying size" />
+            <span class="year">2018</span>
             <div class="pub-body">
-              <p class="pub-label">2018 · Report</p>
               <h3><a href="https://propes.ufabc.edu.br/simposios/index.php?conference=EIC&amp;schedConf=8EIC2018&amp;page=paper&amp;op=view&amp;path%5B%5D=3344" rel="noreferrer">Optimization of the Internal Structure of Statically and Dynamically Loaded Wings</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. A. da Silva</p>
               <p class="pub-meta">UFABC research report (CNPq-funded)</p>
@@ -252,9 +242,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/brusselator.webp?v=2" width="160" height="100" loading="lazy" alt="Trajectories of the Brusselator converging to its limit cycle" />
+            <span class="year">2017</span>
             <div class="pub-body">
-              <p class="pub-label">2017 · Report</p>
               <h3><a href="https://propes.ufabc.edu.br/simposios/index.php?conference=EIC&amp;schedConf=7EIC2017&amp;page=paper&amp;op=view&amp;path%5B%5D=2966" rel="noreferrer">Applications of Dynamical Systems Theory to Biological and Chemical Problems</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. Zanotello</p>
               <p class="pub-meta">UFABC research report (CNPq-funded)</p>
@@ -262,9 +251,8 @@
             </div>
           </li>
           <li class="pub">
-            <img class="pub-tile" src="/assets/work/thumbs/poincare.webp?v=2" width="160" height="100" loading="lazy" alt="Poincaré section of Earth–Moon orbits in the restricted three-body problem" />
+            <span class="year">2016</span>
             <div class="pub-body">
-              <p class="pub-label">2016 · Report</p>
               <h3><a href="https://propes.ufabc.edu.br/simposios/index.php?conference=EIC&amp;schedConf=6EIC2016&amp;page=paper&amp;op=view&amp;path%5B%5D=2502" rel="noreferrer">Celestial Mechanics and the Theory of Dynamic Systems: A Revision of the Circular Restricted Three-Body Problem</a></h3>
               <p class="pub-authors"><strong>Flavio A. C. Martins</strong>, M. Zanotello</p>
               <p class="pub-meta">UFABC research report (CNPq-funded)</p>
@@ -285,7 +273,7 @@
         </div>
         <ul class="footer-links" role="list"><li><a href="https://github.com/EngFlavioMartins" rel="noreferrer">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-1374-5760" rel="noreferrer">ORCID</a></li><li><a href="https://www.linkedin.com/in/flavio-martins-8bb89772" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:f.m.martins@tudelft.nl">f.m.martins@tudelft.nl</a></li></ul>
       </div>
-      <p class="shell footer-credit">Painting: Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
+      <p class="shell footer-credit">Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
     </footer>
     <!-- /site:footer -->
   </body>

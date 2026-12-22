@@ -3,268 +3,465 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Flavio A. C. Martins — computational fluid dynamics, fluid–structure interaction, wind energy and scientific software." />
-    <meta name="theme-color" content="#0b0e10" />
-    <title>Flavio A. C. Martins · Computational Fluid Dynamics</title>
+    <meta name="description" content="Wind turbine wakes, experimental fluid dynamics and scientific software. Research by Flavio A. C. Martins at TU Delft." />
+    <meta name="theme-color" content="#191d19" />
+    <title>Flavio A. C. Martins · Computational aerodynamics</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261025" />
-    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=20261222-art" />
+    <script src="/assets/site.js?v=20261222" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- site:header -->
-    <div class="hero-band">
-      <header class="site-header">
-        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img class="wordmark-mark" src="/assets/logo.svg" width="40" height="40" alt="FM logo" /><span>Flavio Martins</span></a>
-        <nav class="site-nav" aria-label="Primary navigation"><a href="/cv/">CV</a><a href="/publications/">Publications</a></nav>
+    <div class="hero-band home">
+      <picture class="panorama">
+        <source media="(max-width: 640px)" srcset="/assets/hero/facchinetti-lagoa-1200.webp">
+        <img src="/assets/hero/facchinetti-lagoa-2400.webp" width="2400" height="777" fetchpriority="high"
+             alt="Lagoa Rodrigo de Freitas in Rio de Janeiro at sunset, painted by Nicola Facchinetti">
+      </picture>
+      <header class="site-header shell">
+        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img src="/assets/logo.svg" width="42" height="42" alt="FM"><span>Flavio Martins</span></a>
+        <nav class="site-nav" aria-label="Primary navigation"><a href="/" aria-current="page">Research</a><a href="/publications/">Publications</a><a href="/cv/">CV</a></nav>
       </header>
-      <section class="masthead shell" aria-label="Introduction">
-        <img class="masthead-portrait" src="/assets/flavio-martins.jpg" width="886" height="886" alt="Portrait of Flavio Martins" />
-        <div class="masthead-text">
-          <h1>Flavio A. C. Martins</h1>
-          <p class="masthead-role">PhD candidate in aerospace engineering · TU Delft</p>
-          <p class="masthead-lede">Numerical methods, experimental validation and open-source software for unsteady aerodynamics, fluid–structure interaction and wind energy.</p>
-        </div>
-        <ul class="masthead-links" aria-label="Profiles and contact" role="list">
-          <li><a href="https://github.com/EngFlavioMartins" rel="me noreferrer">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="me noreferrer">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0002-1374-5760" rel="me noreferrer">ORCID</a></li>
-          <li><a href="https://www.linkedin.com/in/flavio-martins-8bb89772" rel="me noreferrer">LinkedIn</a></li>
-          <li><a href="mailto:f.m.martins@tudelft.nl">Email</a></li>
-        </ul>
+
+      <section class="intro shell" aria-labelledby="name">
+        <h1 id="name">Flavio A. C. Martins</h1>
+        <p class="role">PhD candidate in aerospace engineering at TU&nbsp;Delft</p>
+        <p class="bio">I study the wakes behind wind turbines. I build open-source software to simulate the flow and compare it with wind tunnel measurements.</p>
+        <div class="profiles"><a href="mailto:f.m.martins@tudelft.nl">Email</a><a href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar</a><a href="https://github.com/EngFlavioMartins" rel="noreferrer">GitHub</a><a href="https://orcid.org/0000-0002-1374-5760" rel="noreferrer">ORCID</a><a href="https://www.linkedin.com/in/flavio-martins-8bb89772" rel="noreferrer">LinkedIn</a></div>
+        <img src="/assets/flavio-martins.jpg" alt="Flavio Martins in front of a research aircraft" width="180" height="180">
       </section>
+      <div class="shell art-credit">
+        <a href="/assets/hero/facchinetti-lagoa-2400.webp" aria-label="View the full painting by Nicola Facchinetti">
+          <i>Lagoa Rodrigo de Freitas</i>, c. 1884 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
     <!-- /site:header -->
-
-    <main id="main">
-      <section class="research-findings section-light" aria-labelledby="work-heading">
-        <div class="shell">
-          <header class="section-heading compact-heading">
-            <h2 id="work-heading">Research and code</h2>
-            <a href="/publications/">All publications <span aria-hidden="true">→</span></a>
+    <noscript><style>
+      .rotor video {background: white url(/assets/figures/rotor.png) center/contain no-repeat} .wing video {background: white url(/assets/figures/wing.png) center/contain no-repeat} .scan video {background: white url(/assets/figures/scan.png) center/contain no-repeat} .plate video {background: white url(/assets/figures/plate.png) center/contain no-repeat} .viv video {background: white url(/assets/figures/viv.png) center/contain no-repeat} .cavity video {background: white url(/assets/figures/cavity.png) center/contain no-repeat} .csc video {background: white url(/assets/figures/csc.png) center/contain no-repeat} .voronoi video {background: white url(/assets/figures/voronoi.png) center/contain no-repeat} .truss video {background: white url(/assets/figures/truss.png) center/contain no-repeat} .orbit video {background: white url(/assets/figures/orbit.png) center/contain no-repeat}
+    </style></noscript>
+    <main id="main" class="shell">
+      <section class="gallery" aria-labelledby="work-heading">
+        <div class="contents">
+          <h2 id="work-heading">Research in motion</h2>
+          <nav aria-label="Figures"><a href="#lifting-line-solver"><span>01</span>Helical rotor wake</a><a href="#regenerative-wakes"><span>02</span>Wake recovery</a><a href="#openfoam-postprocessing"><span>03</span>Wake cross-sections</a><a href="#unsteady-vortex-source-solver"><span>04</span>Plunging plate</a><a href="#work-viv"><span>05</span>Cylinder vibration</a><a href="#cavity-flow"><span>06</span>Lid-driven cavity</a><a href="#work-csc"><span>07</span>Particle tracks</a><a href="#voronoi-coherence"><span>08</span>Voronoi neighbours</a><a href="#work-truss"><span>09</span>Truss sizing</a><a href="#celestial-dynamics"><span>10</span>Earth–Moon orbit</a></nav>
+          <select aria-label="Choose a study" hidden><option value="lifting-line-solver">01  Helical rotor wake</option><option value="regenerative-wakes">02  Wake recovery</option><option value="openfoam-postprocessing">03  Wake cross-sections</option><option value="unsteady-vortex-source-solver">04  Plunging plate</option><option value="work-viv">05  Cylinder vibration</option><option value="cavity-flow">06  Lid-driven cavity</option><option value="work-csc">07  Particle tracks</option><option value="voronoi-coherence">08  Voronoi neighbours</option><option value="work-truss">09  Truss sizing</option><option value="celestial-dynamics">10  Earth–Moon orbit</option></select>
+        </div>
+        <div class="studies">
+          <p class="sr" role="status"></p>
+        <article class="study rotor" id="lifting-line-solver" aria-labelledby="title-rotor">
+          <header class="study-title">
+            <div><p class="field">Wind energy</p><h3 id="title-rotor">Helical rotor wake</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>01 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
+            </div>
           </header>
-
-          <div class="research-stories" aria-labelledby="work-heading">
-          <article id="work-openonda" class="research-story">
-            <figure class="dark-figure">
-              <img src="/assets/work/openonda-hybrid.png" width="1280" height="720" alt="Hybrid finite-volume and vortex-particle wake simulation around a cube" />
-              <figcaption>Coupled finite-volume and vortex-particle wake simulation.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Scientific software · 2026</p>
-              <h3>OpenONDA: in-line control of OpenFOAM solvers from Python</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>CFD</li>
-                <li>Numerical methods</li>
-                <li>Scientific computing</li>
-              </ul>
-              <p>OpenONDA exposes OpenFOAM’s finite-volume solver and a GPU-enabled vortex-particle method through Python. The framework supports in-line solver control and coupled Eulerian–Lagrangian external-flow simulations.</p>
-              <a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">Repository and paper record <span aria-hidden="true">↗</span></a>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Helical rotor wake, silent animation" aria-describedby="caption-rotor"
+                       poster="/assets/figures/rotor.png">
+                  <source src="/assets/figures/rotor.mp4" type="video/mp4">
+                  <source src="/assets/figures/rotor.webm" type="video/webm">
+                  <a href="/assets/figures/rotor.mp4">Download video</a>
+                </video>
+                <span class="tick" style="left:52.661%;top:93.307%">0</span><span class="tick" style="left:64.123%;top:89.015%">1</span><span class="tick" style="left:75.586%;top:84.724%">2</span><i class="axis" style="left:64.123%;top:89.015%">x/R</i><span class="wind"><i>U</i><sub>∞</sub></span></div>
+              </div>
+              <div class="legend">
+                <span class="condition">Three blades, λ = 8</span>
+                <span>Circulation <i>Γ/Γ<sub>0</sub></i></span>
+                <span class="scale signed"><span>−0.33</span><span>0</span><span>0.33</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/rotor.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          <article class="research-story" id="regenerative-wakes">
-            <span id="openfoam-actuator-surface" class="study-anchor" aria-hidden="true"></span>
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/regenerative-wakes.webp?v=20261022d" />
-                <img src="/assets/work/anim/regenerative-wakes.webp?v=1" width="840" height="353" loading="lazy" alt="The wake of a rotor with four brushed-metal wing strips drawn out downstream: amber streamlines from the wing tips grow and glowing planes of the velocity deficit light up as they pass" />
-              </picture>
-              <figcaption><strong>Figure 2.</strong> Wake of the rotor with four wing strips, drawn out downstream: streamlines from the wing tips (amber) and planes of the velocity deficit, where brighter blue is slower flow. Steady simulation of the repository case.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Wind energy · 2025</p>
-              <h3>Wake recovery behind a multirotor with lifting wings</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Wind energy</li>
-                <li>Aerodynamics</li>
-                <li>Flow control</li>
-              </ul>
-              <p>Wings placed behind a multirotor shed tip vortices that lift low-momentum wake air and draw faster air down from above. Steady CFD, compared with wind-tunnel measurements, covers one-, two- and four-wing layouts; in the modelled cases the wake recovers faster with the wings than without. The OpenFOAM case represents rotor thrust and wing lift as momentum sources on selected cells.</p>
-              <div class="study-links"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/openfoam-actuator-surface">Code <span aria-hidden="true">↗</span></a></div>
+            <figcaption id="caption-rotor">A three-bladed rotor sheds a helical wake. Follow the orange tip filaments and the navy filaments near the hub through one blade passage.</figcaption>
+          </figure>
+          <p class="finding">The lifting-line solver estimates the load along each blade. It adjusts circulation until the forces on each section agree with the airfoil data.</p>
+          <details><summary>Model and visualisation</summary><p>Lifting-line model with a prescribed wake. The colour gives signed trailing circulation, with tip vortices positive. Only filaments above the 4% threshold are shown.</p></details>
+          <div class="refs"><a href="https://github.com/EngFlavioMartins/lifting-line-solver" rel="noreferrer">Code ↗</a><a class="permalink" href="#lifting-line-solver" aria-label="Link to Helical rotor wake">Figure link</a></div>
+        </article>
+        <article class="study wing" id="regenerative-wakes" aria-labelledby="title-wing">
+          <span id="openfoam-actuator-surface"></span><header class="study-title">
+            <div><p class="field">Wind energy</p><h3 id="title-wing">Wake recovery</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>02 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
             </div>
-          </article>
-          <article class="research-story" id="work-csc">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/coherent-structure-colouring.webp?v=20261022d" />
-                <img src="/assets/work/anim/coherent-structure-colouring.webp?v=1" width="640" height="626" loading="lazy" alt="Measured particle tracks behind an Ahmed body seen along the stream, with tracers running along them; tracks in the trailing vortex glow red, the others teal" />
-              </picture>
-              <figcaption><strong>Figure 3.</strong> Particle tracks measured behind an Ahmed body, seen along the stream, with tracers running along their tracks; red tracks belong to the trailing vortex, teal tracks lie outside it.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Flow diagnostics · 2021</p>
-              <h3>Vortex detection in sparse particle tracks by coherent-structure colouring</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Fluid mechanics</li>
-                <li>Flow diagnostics</li>
-              </ul>
-              <p>Coherent-structure colouring (CSC) groups particle tracks by how their mutual distances change in time. Applied to measured tracks in an Ahmed-body wake and a swirling jet, detection was accurate for mean inter-particle distances below about 15 % of the structure’s characteristic size, deteriorated quickly beyond that, and depended little on track length. The Python code includes the Ahmed-body tracks.</p>
-              <div class="study-links"><a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/coherent-structure-colouring">Code <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Wake recovery, silent animation" aria-describedby="caption-wing"
+                       data-poster="/assets/figures/wing.png">
+                  <source src="/assets/figures/wing.mp4" type="video/mp4">
+                  <source src="/assets/figures/wing.webm" type="video/webm">
+                  <a href="/assets/figures/wing.mp4">Download video</a>
+                </video>
+                <span class="tick" style="left:28.423%;top:95.45%">0</span><span class="tick" style="left:52.085%;top:82.959%">4</span><span class="tick" style="left:75.746%;top:70.467%">8</span><span class="tick" style="left:87.577%;top:64.222%">10</span><i class="axis" style="left:63.915499999999994%;top:76.713%">x/D</i><span class="wind"><i>U</i><sub>∞</sub></span></div>
+              </div>
+              <div class="legend">
+                <span class="condition">Four lifting wings</span>
+                <span>Velocity deficit <i>1 − u<sub>x</sub>/U<sub>∞</sub></i></span>
+                <span class="scale blue"><span>0</span><span>0.33</span><span>0.66</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/wing.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          <article class="research-story" id="voronoi-coherence">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/voronoi-coherence.webp?v=20261022d" />
-                <img src="/assets/work/anim/voronoi-coherence.webp?v=1" width="520" height="267" loading="lazy" alt="Voronoi cells of 784 double-gyre tracers moving with the flow, coloured by coherence; the two coherent sets keep their colour while the cells between them stretch" />
-              </picture>
-              <figcaption><strong>Figure 4.</strong> Voronoi cells of 784 double-gyre tracers moving with the flow, coloured by coherence (the sign is arbitrary); the two coherent sets keep their colour while the cells between them stretch.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Flow diagnostics · 2021</p>
-              <h3>Coherent sets from persistent Voronoi neighbours</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Fluid mechanics</li>
-                <li>Dynamical systems</li>
-                <li>Flow diagnostics</li>
-              </ul>
-              <p>The method records how long each pair of tracers remains Voronoi neighbours along their tracks and converts this into one spectral colour per tracer, without fixing the number of clusters in advance. It was tested on the double gyre and on sparse three-dimensional measurements behind a bluff body.</p>
-              <div class="study-links"><a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">Preprint <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/voronoi-coherent-structures">Code <span aria-hidden="true">↗</span></a></div>
+            <figcaption id="caption-wing">The orange streamlines rise behind four lifting wings. Blue sections show the velocity deficit at one, four, seven and ten rotor diameters downstream.</figcaption>
+          </figure>
+          <p class="finding">In the configurations we modelled, the wake recovered faster with lifting wings. Tip vortices lifted slower air out of the wake and drew faster air down from above.</p>
+          <details><summary>Model and visualisation</summary><p>Steady OpenFOAM case. The moving dots trace direction at a uniform display speed along each path. Their speed does not measure local air velocity.</p></details>
+          <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/openfoam-actuator-surface" rel="noreferrer">Code ↗</a><a class="permalink" href="#regenerative-wakes" aria-label="Link to Wake recovery">Figure link</a></div>
+        </article>
+        <article class="study scan" id="openfoam-postprocessing" aria-labelledby="title-scan">
+          <header class="study-title">
+            <div><p class="field">Scientific software</p><h3 id="title-scan">Wake cross-sections</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>03 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
             </div>
-          </article>
-          <article class="research-story" id="work-viv">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/vortex-induced-vibration.webp?v=20261022d" />
-                <img src="/assets/work/anim/vortex-induced-vibration.webp?v=1" width="720" height="418" loading="lazy" alt="One oscillation of an elastically mounted brushed-metal cylinder shedding teal and red vortex cores, coloured by spanwise vorticity" />
-              </picture>
-              <figcaption><strong>Figure 5.</strong> One oscillation of an elastically mounted cylinder and its vortex street, coloured by spanwise vorticity (teal clockwise, red anticlockwise). Coarse 2D OpenFOAM re-run with the study’s mass, stiffness and damping; not the published simulations.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Fluid–structure interaction · 2019</p>
-              <h3>Reynolds-number and damping effects on vortex-induced vibration</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Fluid mechanics</li>
-                <li>Fluid–structure interaction</li>
-              </ul>
-              <p>An elastically mounted cylinder free to move across the flow synchronises with its own vortex shedding over a range of flow speeds. Two- and three-dimensional CFD maps how Reynolds number and structural damping change the amplitude response branches and the wake modes. The repository generates an equivalent OpenFOAM case from one script.</p>
-              <div class="study-links"><a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">3D damping paper <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/vortex-induced-vibration">Code <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Wake cross-sections, silent animation" aria-describedby="caption-scan"
+                       data-poster="/assets/figures/scan.png">
+                  <source src="/assets/figures/scan.mp4" type="video/mp4">
+                  <source src="/assets/figures/scan.webm" type="video/webm">
+                  <a href="/assets/figures/scan.mp4">Download video</a>
+                </video>
+                <span class="tick" style="left:26.252%;top:88.925%">0</span><span class="tick" style="left:41.475%;top:80.157%">5</span><span class="tick" style="left:56.698%;top:71.39%">10</span><span class="tick" style="left:71.921%;top:62.622%">15</span><span class="tick" style="left:87.144%;top:53.855%">20</span><i class="axis" style="left:56.698%;top:71.39%">x/D</i></div>
+              </div>
+              <div class="legend">
+                <span class="condition">Downstream scan</span>
+                <span>Velocity deficit <i>1 − u<sub>x</sub>/U<sub>∞</sub></i></span>
+                <span class="scale blue"><span>0</span><span>0.33</span><span>0.66</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/scan.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          <article class="research-story" id="work-truss">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/truss-sizing.webp?v=20261022d" />
-                <img src="/assets/work/anim/truss-sizing.webp?v=1" width="840" height="258" loading="lazy" alt="The 37-member truss morphing from equal member areas into its minimum-mass sizing: over-stressed members thicken and cool to the admissible stress" />
-              </picture>
-              <figcaption><strong>Figure 6.</strong> The 37-member truss morphing from uniform member areas into its minimum-mass sizing at the same mass; tube thickness follows area, colour is stress over admissible stress (teal compression, red tension).</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Structural optimisation · 2019</p>
-              <h3>Linear sizing of statically determinate trusses with self-weight</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Structural mechanics</li>
-                <li>Optimisation</li>
-              </ul>
-              <p>In a statically determinate truss, member forces stay linear in the member areas even with self-weight, so minimum-mass sizing under stress limits becomes a linear problem. The paper tests the method on benchmarks from 10 to 1,240 members. The Python re-implementation sizes the 37-member benchmark to 13.15 kg (paper: 13.23–13.35 kg).</p>
-              <div class="study-links"><a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/truss-sizing-optimisation">Code <span aria-hidden="true">↗</span></a></div>
+            <figcaption id="caption-scan">Watch the navy sampling plane move downstream. The darker blue regions mark slower flow. Six faint sections remain in place for comparison.</figcaption>
+          </figure>
+          <p class="finding">The Python code reads OpenFOAM cell data and samples it on a regular grid. You can reproduce these sections using the snapshot included with the code.</p>
+          <details><summary>Model and visualisation</summary><p>Spatial scan of one OpenFOAM snapshot, resampled with five-neighbour linear radial basis interpolation. The translucent surface marks a velocity deficit of 0.14.</p></details>
+          <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/openfoam-postprocessing" rel="noreferrer">Code ↗</a><a class="permalink" href="#openfoam-postprocessing" aria-label="Link to Wake cross-sections">Figure link</a></div>
+        </article>
+        <article class="study plate" id="unsteady-vortex-source-solver" aria-labelledby="title-plate">
+          <header class="study-title">
+            <div><p class="field">Unsteady aerodynamics</p><h3 id="title-plate">Plunging plate</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>04 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
             </div>
-          </article>
-          <article class="research-story" id="celestial-dynamics">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/three-body.webp?v=20261022d" />
-                <img src="/assets/work/anim/three-body.webp?v=1" width="720" height="418" loading="lazy" alt="An amber orbit traced out around the Earth on the teal Earth–Moon effective-potential landscape, with the zero-velocity curve and the five Lagrange points" />
-              </picture>
-              <figcaption><strong>Figure 7.</strong> An orbit traced out on the Earth–Moon effective-potential landscape in the rotating frame, with the zero-velocity curve and the five Lagrange points; height compressed logarithmically.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Dynamical systems · 2018</p>
-              <h3>Regular and chaotic orbits in the circular restricted three-body problem</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Dynamical systems</li>
-                <li>Celestial mechanics</li>
-              </ul>
-              <p>This review (in Portuguese) introduces the circular restricted three-body problem: the rotating frame, Lagrange points, zero-velocity curves, Poincaré sections and KAM theory. The Python code computes Earth–Moon orbits and their section crossings, and reports the drift of the Jacobi constant as an accuracy check.</p>
-              <div class="study-links"><a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a><a href="https://github.com/EngFlavioMartins/celestial-dynamics">Code <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Plunging plate, silent animation" aria-describedby="caption-plate"
+                       data-poster="/assets/figures/plate.png">
+                  <source src="/assets/figures/plate.mp4" type="video/mp4">
+                  <source src="/assets/figures/plate.webm" type="video/webm">
+                  <a href="/assets/figures/plate.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">Plunging plate, k = 1</span>
+                <span>Vorticity <i>ω<sub>z</sub> c/|U|</i></span>
+                <span class="scale signed"><span>−6</span><span>0</span><span>6</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/plate.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          <article class="research-story" id="openfoam-postprocessing">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/openfoam-postprocessing.webp?v=20261022d" />
-                <img src="/assets/work/anim/openfoam-postprocessing.webp?v=1" width="840" height="434" loading="lazy" alt="A resampled cross-flow plane travelling down a multirotor wake, leaving planes of the velocity deficit behind it" />
-              </picture>
-              <figcaption><strong>Figure 8.</strong> A resampled cross-flow plane travelling down the bundled multirotor-wake snapshot, leaving planes of the velocity deficit behind it; brighter blue is slower flow.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Scientific software · Flow analysis</p>
-              <h3>Resampling OpenFOAM fields onto regular Python grids</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>CFD</li>
-                <li>Scientific computing</li>
-                <li>Flow diagnostics</li>
-              </ul>
-              <p>Reads OpenFOAM cell data with fluidfoam and resamples it onto regular NumPy grids with local radial-basis interpolation, ready for profiles and planar sections. A multirotor-wake snapshot from the 2025 wing study is included, so OpenFOAM is not needed to try it.</p>
-              <div class="study-links"><a href="https://github.com/EngFlavioMartins/openfoam-postprocessing">Code <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper (data) <span aria-hidden="true">↗</span></a></div>
+            <figcaption id="caption-plate">The plate moves up and down by a fifth of its chord. Vortices of opposite signs roll up into a reverse von Kármán street.</figcaption>
+          </figure>
+          <p class="finding">At each step the panel solver releases a vortex from the trailing edge to conserve circulation. The wake then rolls up under its own induced velocity.</p>
+          <details><summary>Model and visualisation</summary><p>Computed vortex trajectories in a frame following the streamwise motion of the plate. The display uses Gaussian cores with a width of 0.07 chord.</p></details>
+          <div class="refs"><a href="https://github.com/EngFlavioMartins/unsteady-vortex-source-solver" rel="noreferrer">Code ↗</a><a class="permalink" href="#unsteady-vortex-source-solver" aria-label="Link to Plunging plate">Figure link</a></div>
+        </article>
+        <article class="study viv" id="work-viv" aria-labelledby="title-viv">
+          <header class="study-title">
+            <div><p class="field">Fluid–structure interaction</p><h3 id="title-viv">Cylinder vibration</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>05 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
             </div>
-          </article>
-          <article class="research-story" id="cavity-flow">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/cavity-flow.webp?v=20261022d" />
-                <img src="/assets/work/anim/cavity-flow.webp?v=1" width="480" height="487" loading="lazy" alt="A lid-driven cavity at Re = 1000 spinning up from rest: the vortex forms under the moving lid, travels into the cavity and settles, with small eddies in the lower corners" />
-              </picture>
-              <figcaption><strong>Figure 9.</strong> The Re = 1000 cavity spinning up from rest: the vortex forms under the moving lid and settles into the steady flow, with eddies in both lower corners. Texture follows the flow direction; colour is vorticity (teal clockwise, red anticlockwise).</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Scientific software · Incompressible flow</p>
-              <h3>Lid-driven cavity flow</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Fluid mechanics</li>
-                <li>Numerical methods</li>
-              </ul>
-              <p>A compact incompressible Navier–Stokes solver for the two-dimensional lid-driven cavity: staggered grid, explicit time stepping and a pressure projection solved with a discrete cosine transform. The Re = 1000 solution is checked against the Ghia, Ghia &amp; Shin (1982) benchmark.</p>
-              <div class="study-links"><a href="https://github.com/EngFlavioMartins/cavity-flow">Code <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Cylinder vibration, silent animation" aria-describedby="caption-viv"
+                       data-poster="/assets/figures/viv.png">
+                  <source src="/assets/figures/viv.mp4" type="video/mp4">
+                  <source src="/assets/figures/viv.webm" type="video/webm">
+                  <a href="/assets/figures/viv.mp4">Download video</a>
+                </video>
+                <span class="tick" style="left:21.883%;top:92.264%">0</span><span class="tick" style="left:42.776%;top:87.662%">4</span><span class="tick" style="left:63.669%;top:83.06%">8</span><span class="tick" style="left:84.562%;top:78.457%">12</span><i class="axis" style="left:53.2225%;top:85.361%">x/D</i><span class="wind"><i>U</i><sub>∞</sub></span></div>
+              </div>
+              <div class="legend">
+                <span class="condition">Moving cylinder, U* = 7</span>
+                <span>Vorticity <i>ω<sub>z</sub> D/U</i></span>
+                <span class="scale signed"><span>−4</span><span>0</span><span>4</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/viv.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          <article class="research-story" id="lifting-line-solver">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/lifting-line-rotor.webp?v=20261022d" />
-                <img src="/assets/work/anim/lifting-line-rotor.webp?v=1" width="840" height="688" loading="lazy" alt="A three-bladed rotor with brushed-metal blades turning in its helical wake: red tip vortices wind downstream around a teal helix of root vortices" />
-              </picture>
-              <figcaption><strong>Figure 10.</strong> The three-bladed rotor (radius 50 m, tip-speed ratio 8) turning in its helical wake; filaments are coloured by the circulation they trail, red at the tips and teal at the roots.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Scientific software · Rotor aerodynamics</p>
-              <h3>Lifting-line model of a wind-turbine rotor</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Wind energy</li>
-                <li>Aerodynamics</li>
-                <li>Vortex methods</li>
-              </ul>
-              <p>Each blade carries bound vortices whose trailing filaments follow a prescribed helical wake; the circulation is iterated against airfoil polars until the loads agree. The solver returns spanwise loads, induction factors, and thrust and power coefficients; the three-bladed example solves in under a second.</p>
-              <div class="study-links"><a href="https://github.com/EngFlavioMartins/lifting-line-solver">Code <span aria-hidden="true">↗</span></a></div>
+            <figcaption id="caption-viv">As the cylinder moves across the flow, alternating vortices separate from its surface. Navy indicates clockwise rotation and orange indicates anticlockwise rotation.</figcaption>
+          </figure>
+          <p class="finding">Over a range of flow speeds, the cylinder moves in sync with vortex shedding. We studied how damping and Reynolds number change the amplitude of that motion.</p>
+          <details><summary>Model and visualisation</summary><p>Coarse two-dimensional OpenFOAM rerun, extruded spanwise for visibility. Intermediate frames interpolate sampled fields. The tubes depict a normalised Q level of 0.6.</p></details>
+          <div class="refs"><a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Mechanical Sciences ↗</a><a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Marine Structures ↗</a><a href="https://github.com/EngFlavioMartins/vortex-induced-vibration" rel="noreferrer">Code ↗</a><a class="permalink" href="#work-viv" aria-label="Link to Cylinder vibration">Figure link</a></div>
+        </article>
+        <article class="study cavity" id="cavity-flow" aria-labelledby="title-cavity">
+          <header class="study-title">
+            <div><p class="field">Numerical methods</p><h3 id="title-cavity">Lid-driven cavity</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>06 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
             </div>
-          </article>
-          <article class="research-story" id="unsteady-vortex-source-solver">
-            <figure>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="/assets/work/renders/plunging-plate.webp?v=20261022d" />
-                <img src="/assets/work/anim/plunging-plate.webp?v=1" width="840" height="220" loading="lazy" alt="A plunging flat plate shedding a reverse von Kármán vortex street of alternating teal and red vortices" />
-              </picture>
-              <figcaption><strong>Figure 11.</strong> A flat plate plunging at reduced frequency k = 1 (amplitude 0.2 chord) shedding a reverse von Kármán street; shed vortices are drawn as blobs of their vorticity.</figcaption>
-            </figure>
-            <div class="research-story-copy">
-              <p class="work-meta">Scientific software · Unsteady aerodynamics</p>
-              <h3>Vortex wakes of pitching and plunging airfoils</h3>
-              <ul class="research-tags" aria-label="Research fields" role="list">
-                <li>Aerodynamics</li>
-                <li>Vortex methods</li>
-                <li>Numerical methods</li>
-              </ul>
-              <p>The airfoil is a row of vortex panels. At every time step the solver enforces zero normal flow and Kelvin’s circulation theorem, sheds a vortex from the trailing edge and lets the wake roll up freely. A thousand time steps take about two seconds.</p>
-              <div class="study-links"><a href="https://github.com/EngFlavioMartins/unsteady-vortex-source-solver">Code <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Lid-driven cavity, silent animation" aria-describedby="caption-cavity"
+                       data-poster="/assets/figures/cavity.png">
+                  <source src="/assets/figures/cavity.mp4" type="video/mp4">
+                  <source src="/assets/figures/cavity.webm" type="video/webm">
+                  <a href="/assets/figures/cavity.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">Start-up and tU/L = 36</span>
+                <span>Vorticity <i>ω<sub>z</sub> L/U</i></span>
+                <span class="scale signed"><span>−5</span><span>0</span><span>5</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/cavity.mp4">Open the MP4</a>.</p>
             </div>
-          </article>
-          </div>
+            <figcaption id="caption-cavity">The moving lid starts a vortex in the top right corner. Compare its growth on the left with the final flow on the right, at a Reynolds number of 1,000.</figcaption>
+          </figure>
+          <p class="finding">I checked the velocity profiles against the benchmark of Ghia, Ghia and Shin (1982). The solver uses a staggered grid and a pressure projection to enforce incompressibility.</p>
+          <details><summary>Model and visualisation</summary><p>The 128 × 128 solver starts from rest. Early times are sampled more frequently. Short curves on the left show the instantaneous flow direction. The right panel stays fixed.</p></details>
+          <div class="refs"><a href="https://github.com/EngFlavioMartins/cavity-flow" rel="noreferrer">Code ↗</a><a class="permalink" href="#cavity-flow" aria-label="Link to Lid-driven cavity">Figure link</a></div>
+        </article>
+        <article class="study csc" id="work-csc" aria-labelledby="title-csc">
+          <header class="study-title">
+            <div><p class="field">Flow diagnostics</p><h3 id="title-csc">Particle tracks</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>07 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
+            </div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Particle tracks, silent animation" aria-describedby="caption-csc"
+                       data-poster="/assets/figures/csc.png">
+                  <source src="/assets/figures/csc.mp4" type="video/mp4">
+                  <source src="/assets/figures/csc.webm" type="video/webm">
+                  <a href="/assets/figures/csc.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">400 and 1,197 tracks</span>
+                <span>Scaled CSC mode <i></i></span>
+                <span class="scale signed"><span>−1</span><span>0</span><span>1</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/csc.mp4">Open the MP4</a>.</p>
+            </div>
+            <figcaption id="caption-csc">Both views look upstream at the same Ahmed-body wake. The left shows 400 tracks and the right shows 1,197. Follow the orange tracks around the trailing vortex.</figcaption>
+          </figure>
+          <p class="finding">In our measurements, vortex detection deteriorated rapidly when the average particle spacing exceeded about 15% of the size of the structure. Track length had much less influence.</p>
+          <details><summary>Model and visualisation</summary><p>Measured ten-sample tracks, interpolated for playback. Coherent-structure colouring is computed separately for each set and scaled by its own 2nd and 98th percentiles.</p></details>
+          <div class="refs"><a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/coherent-structure-colouring" rel="noreferrer">Code ↗</a><a class="permalink" href="#work-csc" aria-label="Link to Particle tracks">Figure link</a></div>
+        </article>
+        <article class="study voronoi" id="voronoi-coherence" aria-labelledby="title-voronoi">
+          <header class="study-title">
+            <div><p class="field">Flow diagnostics</p><h3 id="title-voronoi">Voronoi neighbours</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>08 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
+            </div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Voronoi neighbours, silent animation" aria-describedby="caption-voronoi"
+                       data-poster="/assets/figures/voronoi.png">
+                  <source src="/assets/figures/voronoi.mp4" type="video/mp4">
+                  <source src="/assets/figures/voronoi.webm" type="video/webm">
+                  <a href="/assets/figures/voronoi.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">Double gyre, 784 tracers</span>
+                <span>Coherence <i>χ/|χ|<sub>max</sub></i></span>
+                <span class="scale signed"><span>−1</span><span>0</span><span>1</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/voronoi.mp4">Open the MP4</a>.</p>
+            </div>
+            <figcaption id="caption-voronoi">Each dot moves with a double gyre. Its cell keeps the colour assigned from its neighbours over the full record, even as the cell changes shape.</figcaption>
+          </figure>
+          <p class="finding">The method groups tracers by how long they stay neighbours. It does this without specifying the number of groups in advance.</p>
+          <details><summary>Model and visualisation</summary><p>The 784 tracers span two forcing periods. The sign of the spectral coordinate is arbitrary. The colours distinguish coherent sets.</p></details>
+          <div class="refs"><a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">Preprint ↗</a><a href="https://github.com/EngFlavioMartins/voronoi-coherent-structures" rel="noreferrer">Code ↗</a><a class="permalink" href="#voronoi-coherence" aria-label="Link to Voronoi neighbours">Figure link</a></div>
+        </article>
+        <article class="study truss" id="work-truss" aria-labelledby="title-truss">
+          <header class="study-title">
+            <div><p class="field">Structural optimisation</p><h3 id="title-truss">Truss sizing</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>09 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
+            </div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Truss sizing, silent animation" aria-describedby="caption-truss"
+                       data-poster="/assets/figures/truss.png">
+                  <source src="/assets/figures/truss.mp4" type="video/mp4">
+                  <source src="/assets/figures/truss.webm" type="video/webm">
+                  <a href="/assets/figures/truss.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">Uniform and resized members</span>
+                <span>Stress <i>σ/σ<sub>adm</sub></i></span>
+                <span class="scale signed"><span>−2.25</span><span>0</span><span>2.25</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/truss.mp4">Open the MP4</a>.</p>
+            </div>
+            <figcaption id="caption-truss">The upper truss keeps the same area in every member. The lower truss redistributes material. Watch where the stress falls as the members thicken.</figcaption>
+          </figure>
+          <p class="finding">Even with self-weight, the member forces in a statically determinate truss depend linearly on the areas. That lets us use linear programming to minimise mass under stress limits.</p>
+          <details><summary>Model and visualisation</summary><p>Both end designs have the same total mass. Intermediate areas interpolate geometrically, with stress recomputed at each step. The frames compare the two designs. They do not show optimisation iterations.</p></details>
+          <div class="refs"><a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/truss-sizing-optimisation" rel="noreferrer">Code ↗</a><a class="permalink" href="#work-truss" aria-label="Link to Truss sizing">Figure link</a></div>
+        </article>
+        <article class="study orbit" id="celestial-dynamics" aria-labelledby="title-orbit">
+          <header class="study-title">
+            <div><p class="field">Celestial mechanics</p><h3 id="title-orbit">Earth–Moon orbit</h3></div>
+            <div class="pager" hidden>
+              <button type="button" data-step="-1" aria-label="Previous study">←</button>
+              <span>10 / 10</span>
+              <button type="button" data-step="1" aria-label="Next study">→</button>
+            </div>
+          </header>
+          <figure>
+            <div class="player">
+              <div class="frame"><div class="frame-inner">
+                <video width="1280" height="600" controls playsinline muted preload="none"
+                       aria-label="Earth–Moon orbit, silent animation" aria-describedby="caption-orbit"
+                       data-poster="/assets/figures/orbit.png">
+                  <source src="/assets/figures/orbit.mp4" type="video/mp4">
+                  <source src="/assets/figures/orbit.webm" type="video/webm">
+                  <a href="/assets/figures/orbit.mp4">Download video</a>
+                </video>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="condition">Earth–Moon orbit, C = 3.2</span>
+                <span>Potential <i>Ω</i></span>
+                <span class="scale blue"><span>1.4</span><span>2.9</span><span>4.4</span></span>
+              </div>
+              <div class="controls" hidden>
+                <button class="play" type="button">Play</button>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in animation">
+                <output aria-live="off">0:00</output>
+                <button class="zoom" type="button" aria-expanded="false">Enlarge</button>
+              </div>
+              <p class="error" hidden>Playback unavailable. <a href="/assets/figures/orbit.mp4">Open the MP4</a>.</p>
+            </div>
+            <figcaption id="caption-orbit">The orange path follows a body in the rotating Earth–Moon frame. The navy line marks the zero-velocity curve and the five silver points mark the Lagrange points.</figcaption>
+          </figure>
+          <p class="finding">The rotating frame keeps Earth and the Moon fixed. The zero-velocity curve limits where the third body can travel at this value of the Jacobi constant.</p>
+          <details><summary>Model and visualisation</summary><p>Circular restricted three-body model with a Jacobi constant of 3.2. The potential surface has logarithmically compressed depth. Height represents potential. The orbit lies in a plane.</p></details>
+          <div class="refs"><a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Paper ↗</a><a href="https://github.com/EngFlavioMartins/celestial-dynamics" rel="noreferrer">Code ↗</a><a class="permalink" href="#celestial-dynamics" aria-label="Link to Earth–Moon orbit">Figure link</a></div>
+        </article>
         </div>
       </section>
+      <article id="work-openonda" class="software">
+        <h2>Open-source software</h2>
+        <div><h3>OpenONDA</h3>
+          <p>I developed a Python interface that lets researchers advance an OpenFOAM simulation one time step at a time and exchange data with other scientific tools.</p>
+          <div class="refs"><a href="https://doi.org/10.51560/ofj.v6.151" rel="noreferrer">OpenFOAM Journal ↗</a><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">Code ↗</a></div>
+        </div>
+      </article>
     </main>
-
     <!-- site:footer -->
     <footer class="site-footer">
       <div class="shell footer-inner">
@@ -274,7 +471,7 @@
         </div>
         <ul class="footer-links" role="list"><li><a href="https://github.com/EngFlavioMartins" rel="noreferrer">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-1374-5760" rel="noreferrer">ORCID</a></li><li><a href="https://www.linkedin.com/in/flavio-martins-8bb89772" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:f.m.martins@tudelft.nl">f.m.martins@tudelft.nl</a></li></ul>
       </div>
-      <p class="shell footer-credit">Painting: Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
+      <p class="shell footer-credit">Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
     </footer>
     <!-- /site:footer -->
   </body>

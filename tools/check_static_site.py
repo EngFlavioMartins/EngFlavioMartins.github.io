@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOT = PROJECT / "dist" if (PROJECT / "dist").is_dir() else PROJECT
+ROOT = PROJECT
 PAGES = ("index.html", "cv/index.html", "publications/index.html")
 
 
@@ -19,9 +19,9 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        for attribute in ("href", "src"):
+        for attribute in ("href", "src", "poster", "data-poster", "srcset"):
             value = values.get(attribute, "")
-            if value.startswith("/"):
+            if value.startswith(("/", "#")):
                 self.references.append(value)
         if tag == "img" and not values.get("alt", "").strip():
             self.errors.append("image missing alt text")
@@ -43,6 +43,10 @@ for relative_page in PAGES:
     errors.extend(f"{relative_page}: {error}" for error in parser.errors)
     for reference in parser.references:
         url = urlsplit(reference)
+        if not url.path:
+            if unquote(url.fragment) not in parser.ids:
+                errors.append(f"{relative_page}: missing anchor {reference}")
+            continue
         local = ROOT / unquote(url.path).lstrip("/")
         if url.path.endswith("/"):
             local /= "index.html"

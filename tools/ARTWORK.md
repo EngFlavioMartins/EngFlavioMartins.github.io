@@ -1,3 +1,7 @@
+# Archived illustration workflow
+
+These notes describe earlier illustrations. The current public figures, release checks and regeneration steps are documented in the [site README](../README.md). Never copy a legacy illustration into a release without a new review.
+
 # Research artwork
 
 Original SVG artwork uses three coordinated, saturated palettes and restrained typography. Teal–copper covers structures and vortex motion; forest–blue covers numerical methods and orbital dynamics; green–ochre covers wind-energy studies. All editable illustration panels and captions share the same deep background (`#102b32`) with luminous foregrounds. Only the accent colours vary: there is no longer a mixture of light and dark figure backgrounds. Conceptual diagrams are labelled separately from computed results. OpenONDA is excluded from this refresh; the separate hybrid paper uses its explicitly requested vector art.

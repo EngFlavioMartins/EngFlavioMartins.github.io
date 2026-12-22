@@ -14,6 +14,10 @@ function activateCvView(view, moveFocus = false) {
     panel.hidden = panel.dataset.cvPanel !== selected.dataset.cvTab;
   });
 
+  document.querySelectorAll('.page-actions [download]').forEach(link => {
+    link.hidden = !link.href.endsWith('-' + selected.dataset.cvTab + '-cv.pdf');
+  });
+
   const url = new URL(window.location.href);
   if (selected.dataset.cvTab === 'professional') url.searchParams.delete('view');
   else url.searchParams.set('view', selected.dataset.cvTab);

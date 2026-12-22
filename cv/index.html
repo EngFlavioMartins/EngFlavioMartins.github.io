@@ -4,31 +4,41 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Professional and academic CV of Flavio A. C. Martins: CFD, fluid–structure interaction, wind energy and scientific software." />
-    <meta name="theme-color" content="#0b0e10" />
+    <meta name="theme-color" content="#191d19" />
     <title>CV · Flavio A. C. Martins</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261025" />
-    <script src="/assets/site.js" defer></script>
-    <script src="/assets/cv-tabs.js" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=20261222-art" />
+    <script src="/assets/site.js?v=20261222" defer></script>
+    <script src="/assets/cv-tabs.js?v=20261222" defer></script>
     <noscript><style>.cv-panel[hidden]{display:block}.cv-tabs{display:none}</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- site:header -->
-    <div class="hero-band">
-      <header class="site-header">
-        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img class="wordmark-mark" src="/assets/logo.svg" width="40" height="40" alt="FM logo" /><span>Flavio Martins</span></a>
-        <nav class="site-nav" aria-label="Primary navigation"><a href="/cv/" aria-current="page">CV</a><a href="/publications/">Publications</a></nav>
+    <div class="hero-band cv">
+      <picture class="panorama">
+        <source media="(max-width: 640px)" srcset="/assets/hero/facchinetti-lagoa-1200.webp">
+        <img src="/assets/hero/facchinetti-lagoa-2400.webp" width="2400" height="777" fetchpriority="high"
+             alt="Lagoa Rodrigo de Freitas in Rio de Janeiro at sunset, painted by Nicola Facchinetti">
+      </picture>
+      <header class="site-header shell">
+        <a class="wordmark" href="/" aria-label="Flavio Martins, home"><img src="/assets/logo.svg" width="42" height="42" alt="FM"><span>Flavio Martins</span></a>
+        <nav class="site-nav" aria-label="Primary navigation"><a href="/">Research</a><a href="/publications/">Publications</a><a href="/cv/" aria-current="page">CV</a></nav>
       </header>
       <section class="page-intro shell">
         <div>
           <h1>Curriculum vitae</h1>
-          <p class="page-lede">A two-page professional summary and the full academic record. Both are available as PDF.</p>
+          <p class="page-lede">Choose the two-page professional summary or the full academic record.</p>
         </div>
         <div class="page-actions"><a class="button button-primary" href="/downloads/flavio-martins-professional-cv.pdf" download>Professional PDF ↓</a><a class="button button-ghost" href="/downloads/flavio-martins-academic-cv.pdf" download>Academic PDF ↓</a></div>
       </section>
+      <div class="shell art-credit">
+        <a href="/assets/hero/facchinetti-lagoa-2400.webp" aria-label="View the full painting by Nicola Facchinetti">
+          <i>Lagoa Rodrigo de Freitas</i>, c. 1884 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
     <!-- /site:header -->
 
@@ -39,7 +49,8 @@
           <button id="tab-academic" role="tab" aria-selected="false" aria-controls="panel-academic" data-cv-tab="academic" tabindex="-1">Academic</button>
         </div>
         <article id="panel-professional" class="cv-panel" role="tabpanel" aria-labelledby="tab-professional" data-cv-panel="professional">
-          <p class="cv-summary">Computational engineer with over seven years of experience in CFD, fluid–structure interaction and scientific software for wind energy, marine and aerospace applications: from numerical method to validated result, with GPU-accelerated solvers (Python, C++, CUDA), coupling with OpenFOAM and validation against experiments.</p>
+          <h2 class="sr">Professional CV</h2>
+          <p class="cv-summary">I develop simulation software for wind energy, marine and aerospace applications. My work over more than seven years includes building GPU solvers in Python, C++ and CUDA, writing Python interfaces to OpenFOAM and testing models against experiments.</p>
           <div class="cv-columns">
             <div>
             <section class="cv-section">
@@ -49,7 +60,7 @@
                 <div>
                   <h4>PhD candidate · computational aerodynamics</h4>
                   <p class="cv-place">TU Delft, Wind Energy section</p>
-                  <ul><li>Designed and built OpenONDA, an open-source Python/C++ framework coupling a GPU-accelerated vortex-particle solver with OpenFOAM; accepted in the OpenFOAM Journal (2026).</li><li>Added large-eddy simulation to the particle solver and applied it to multirotor wind turbines and wind-farm momentum entrainment; published in Wind Energy Science (2025).</li><li>Co-supervised an MSc thesis (GPU fast multipole method); supervise BSc project teams.</li></ul>
+                  <ul><li>Developed OpenONDA, a Python interface for stepwise control of OpenFOAM solvers, published in the OpenFOAM Journal (2026).</li><li>Studied multirotor wakes and the transport of momentum in wind farms. Compared simulations with wind tunnel measurements.</li><li>Co-supervised an MSc thesis (GPU fast multipole method); supervise BSc project teams.</li></ul>
                 </div>
               </article>
               <article class="cv-item">
@@ -142,7 +153,8 @@
           </div>
         </article>
         <article id="panel-academic" class="cv-panel" role="tabpanel" aria-labelledby="tab-academic" data-cv-panel="academic" hidden>
-          <p class="cv-summary">I study unsteady flows, turbulence and fluid–structure interaction, combining numerical methods with experimental flow measurements. My work spans wind-energy wakes, marine dynamics and coherent structures in particle-tracking data. I develop hybrid Eulerian–Lagrangian methods and scientific software to connect physical models with measurements across scales.</p>
+          <h2 class="sr">Academic CV</h2>
+          <p class="cv-summary">I study unsteady flows, turbulence and fluid–structure interaction, combining numerical methods with experimental flow measurements. My work spans wind-energy wakes, marine dynamics and coherent structures in particle-tracking data.</p>
           <div class="cv-single">
             <section class="cv-section">
               <h3>Education</h3>
@@ -186,7 +198,7 @@
                 <div>
                   <h4>PhD candidate</h4>
                   <p class="cv-place">TU Delft Wind Energy Institute · supervisors Prof. Dr. ir. C. Simão Ferreira and Dr. A. van Zuijlen</p>
-                  <ul><li>Developed a 3D hybrid CFD model for multi-rotor fluid–structure interaction, resolving wake–structure coupling in multi-rotor wind-energy systems.</li><li>Investigated vortex-generating multirotor configurations for regenerative wind energy and their effect on atmospheric-boundary-layer entrainment in wind farms.</li><li>Wrote a GPU-based particle solver with an integrated LES methodology for meshless turbulent-flow simulation of external flows.</li></ul>
+                  <ul><li>Compared numerical predictions of multirotor wakes with wind tunnel measurements.</li><li>Investigated vortex-generating multirotor configurations for regenerative wind energy and their effect on atmospheric-boundary-layer entrainment in wind farms.</li><li>Wrote a GPU-based particle solver with an integrated LES methodology for meshless turbulent-flow simulation of external flows.</li></ul>
                 </div>
               </article>
               <article class="cv-item">
@@ -246,9 +258,9 @@
               <article class="cv-item">
                 <p class="cv-date">2023 – present</p>
                 <div>
-                  <h4>OpenONDA · hybrid CFD framework</h4>
+                  <h4>OpenONDA · Python interface to OpenFOAM</h4>
                   <p class="cv-place"><a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">github.com/EngFlavioMartins/OpenONDA</a></p>
-                  <ul><li>Modular Python/C++ framework that unifies a GPU-accelerated vortex-particle method (Lagrangian) with a finite-volume method (Eulerian) and an OpenFOAM interface.</li></ul>
+                  <ul><li>Control OpenFOAM from Python and exchange data with other scientific tools at each time step.</li></ul>
                 </div>
               </article>
               <article class="cv-item">
@@ -256,14 +268,14 @@
                 <div>
                   <h4>Research codes</h4>
                   <p class="cv-place"><a href="https://github.com/EngFlavioMartins" rel="noreferrer">github.com/EngFlavioMartins</a></p>
-                  <ul><li>Ten open repositories accompanying the papers: wake actuators in OpenFOAM, coherent-structure detection, vortex-induced vibration, truss sizing, three-body dynamics, lifting-line and vortex-panel solvers. See the <a href="/">homepage</a>.</li></ul>
+                  <ul><li>Open repositories for wake actuators in OpenFOAM, coherent-structure detection, vortex-induced vibration, truss sizing, three-body dynamics, lifting-line and vortex-panel solvers. See the <a href="/">homepage</a>.</li></ul>
                 </div>
               </article>
             </section>
             <section class="cv-section" id="publications">
               <h3>Publications</h3>
               <h4 class="cv-subhead">Journal articles (7)</h4>
-              <ol class="cv-list"><li><strong>Flavio A. C. Martins</strong> (2026). <a href="https://github.com/EngFlavioMartins/OpenONDA" rel="noreferrer">OpenONDA: A Python Interface for In-Line Control of OpenFOAM Solvers</a>. <i>OpenFOAM Journal</i>.</li><li><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, C. S. Ferreira (2025). <a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Proof of Concept for Multirotor Systems with Vortex-Generating Modes for Regenerative Wind Energy: A Study Based on Numerical Simulations and Experimental Data</a>. <i>Wind Energy Science, 10, 41–58</i>.</li><li><strong>Flavio A. C. Martins</strong>, A. Sciacchitano, D. E. Rival (2021). <a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Detection of Vortical Structures in Sparse Lagrangian Data Using Coherent-Structure Colouring</a>. <i>Experiments in Fluids, 62(4), 69</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila, M. A. da Silva (2019). <a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">A Linear Approach for Sizing Optimization of Isostatic Trussed Structures Subjected to External and Self-Weight Loads</a>. <i>International Journal of Steel Structures, 19(4), 1146–1157</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila (2019). <a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Effects of the Reynolds Number and Structural Damping on Vortex-Induced Vibrations of an Elastically-Mounted Rigid Cylinder</a>. <i>International Journal of Mechanical Sciences, 156, 235–249</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila (2019). <a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Three-Dimensional CFD Analysis of Damping Effects on Vortex-Induced Vibrations of 2DOF Elastically-Mounted Circular Cylinders</a>. <i>Marine Structures, 65, 12–31</i>.</li><li><strong>Flavio A. C. Martins</strong>, M. Zanotello (2018). <a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Mecânica Celeste e a Teoria dos Sistemas Dinâmicos: Uma Revisão do Problema Circular Restrito de Três Corpos</a>. <i>Revista Brasileira de Ensino de Física, 40(2), e2310</i>.</li></ol>
+              <ol class="cv-list"><li><strong>Flavio A. C. Martins</strong>, Alexander van Zuijlen, Carlos S. Ferreira (2026). <a href="https://doi.org/10.51560/ofj.v6.151" rel="noreferrer">OpenONDA: A Python Interface for In-Line Control of OpenFOAM Solvers</a>. <i>OpenFOAM Journal, 6, 187–206</i>.</li><li><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, C. S. Ferreira (2025). <a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Proof of Concept for Multirotor Systems with Vortex-Generating Modes for Regenerative Wind Energy: A Study Based on Numerical Simulations and Experimental Data</a>. <i>Wind Energy Science, 10, 41–58</i>.</li><li><strong>Flavio A. C. Martins</strong>, A. Sciacchitano, D. E. Rival (2021). <a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Detection of Vortical Structures in Sparse Lagrangian Data Using Coherent-Structure Colouring</a>. <i>Experiments in Fluids, 62(4), 69</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila, M. A. da Silva (2019). <a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">A Linear Approach for Sizing Optimization of Isostatic Trussed Structures Subjected to External and Self-Weight Loads</a>. <i>International Journal of Steel Structures, 19(4), 1146–1157</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila (2019). <a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Effects of the Reynolds Number and Structural Damping on Vortex-Induced Vibrations of an Elastically-Mounted Rigid Cylinder</a>. <i>International Journal of Mechanical Sciences, 156, 235–249</i>.</li><li><strong>Flavio A. C. Martins</strong>, J. P. J. Avila (2019). <a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Three-Dimensional CFD Analysis of Damping Effects on Vortex-Induced Vibrations of 2DOF Elastically-Mounted Circular Cylinders</a>. <i>Marine Structures, 65, 12–31</i>.</li><li><strong>Flavio A. C. Martins</strong>, M. Zanotello (2018). <a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Mecânica Celeste e a Teoria dos Sistemas Dinâmicos: Uma Revisão do Problema Circular Restrito de Três Corpos</a>. <i>Revista Brasileira de Ensino de Física, 40(2), e2310</i>.</li></ol>
               <h4 class="cv-subhead">Preprints (2)</h4>
               <ol class="cv-list"><li><strong>Flavio A. C. Martins</strong>, A. van Zuijlen, C. S. Ferreira (2026). <a href="https://arxiv.org/abs/2601.06942" rel="noreferrer">Toward Meshless Turbulent Flow Simulation: LES-Integrated Vortex Particle Method</a>. <i>arXiv:2601.06942</i>.</li><li><strong>Flavio A. C. Martins</strong>, D. E. Rival (2021). <a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">A Voronoi-Tessellation-Based Approach for Detection of Coherent Structures in Sparsely-Seeded Flows</a>. <i>arXiv:2103.09884</i>.</li></ol>
               <h4 class="cv-subhead">Conference papers and talks (9)</h4>
@@ -340,7 +352,7 @@
         </div>
         <ul class="footer-links" role="list"><li><a href="https://github.com/EngFlavioMartins" rel="noreferrer">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=WZXamCcAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-1374-5760" rel="noreferrer">ORCID</a></li><li><a href="https://www.linkedin.com/in/flavio-martins-8bb89772" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:f.m.martins@tudelft.nl">f.m.martins@tudelft.nl</a></li></ul>
       </div>
-      <p class="shell footer-credit">Painting: Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
+      <p class="shell footer-credit">Nicola Facchinetti, <i>Lagoa Rodrigo de Freitas, Rio de Janeiro</i>, c. 1884 · public domain, <a href="https://commons.wikimedia.org/wiki/File:Nicola_Facchinetti_-_Lagoa_Rodrigo_de_Freitas,_Rio_de_Janeiro,_ca._1884.jpg" rel="noreferrer">Wikimedia Commons</a></p>
     </footer>
     <!-- /site:footer -->
   </body>
