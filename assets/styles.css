@@ -1,12 +1,12 @@
-/* Source Serif 4 for headings and figure labels, Source Sans 3 for text. Upright styles only. */
+/* Source Serif 4 for reading text and headings, Source Sans 3 for labels and controls. Upright styles only. */
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-latin.woff2) format("woff2"); font-weight:300 600; font-display:swap}
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-greek.woff2) format("woff2"); font-weight:300 600; font-display:swap; unicode-range:U+0391-03C9}
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-math.woff2) format("woff2"); font-weight:300 600; font-display:swap; unicode-range:U+221E}
 @font-face {font-family:"Source Sans"; src:url(/assets/fonts/source-sans-3-latin.woff2) format("woff2"); font-weight:400 700; font-display:swap}
 @font-face {font-family:"Source Sans"; src:url(/assets/fonts/source-sans-3-greek.woff2) format("woff2"); font-weight:400 700; font-display:swap; unicode-range:U+0391-03C9}
 :root {
-  --ink:#1d2430;
-  --muted:#535d6b;
+  --ink:#161b24;
+  --muted:#48515e;
   --navy:#1f3f99;
   --rule:#d8dce3;
   --gold:#f3ce91;
@@ -17,8 +17,8 @@
 }
 * {box-sizing:border-box}
 html {-webkit-text-size-adjust:100%}
-body {margin:0; color:var(--ink); background:white; font:1.125rem/1.6 var(--sans); font-optical-sizing:auto; font-synthesis:none}
-.shell {width:min(90%, 74rem); margin-inline:auto}
+body {margin:0; color:var(--ink); background:white; font:1.1875rem/1.62 var(--serif); font-optical-sizing:auto; font-synthesis:none}
+.shell {width:min(90%, 72rem); margin-inline:auto}
 a {color:var(--navy); text-decoration-thickness:1px; text-underline-offset:.22em; text-decoration-color:#1f3f9973}
 a:hover {text-decoration-color:currentColor}
 :focus-visible {outline:2px solid var(--navy); outline-offset:3px}
@@ -29,7 +29,7 @@ h1,h2,h3,h4,p,ol,ul,figure,dl,dd {margin:0}
 h1,h2,h3 {font-family:var(--serif); font-weight:400; text-wrap:balance}
 h1 {color:#fffaf0; font-size:clamp(2.7rem,4.9vw,4.4rem); line-height:1.06; font-weight:350; letter-spacing:-.022em}
 h2 {font-size:clamp(1.75rem,2.6vw,2.3rem); line-height:1.18; letter-spacing:-.014em}
-h3 {font-size:clamp(1.6rem,2.5vw,2.2rem); line-height:1.18; letter-spacing:-.012em}
+h3 {font-size:clamp(1.55rem,2.1vw,1.85rem); line-height:1.18; letter-spacing:-.012em}
 h4 {font-weight:600}
 .sr,.skip-link:not(:focus) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 .skip-link:focus {position:fixed; top:.5rem; left:.5rem; padding:.75rem; background:white; z-index:5}
@@ -46,6 +46,7 @@ h4 {font-weight:600}
   background:linear-gradient(180deg,rgba(13,17,14,.74),rgba(13,17,14,.42) 14%,transparent 32%,transparent 66%,rgba(12,15,12,.64)),
              linear-gradient(90deg,rgba(12,19,17,.94),rgba(17,22,18,.82) 31%,rgba(17,21,17,.68) 51%,rgba(17,21,17,.51) 60%,rgba(18,19,14,.08) 74%,transparent);
 }
+.site-nav,.profiles,.page-actions,.refs,.pub-links,.footer-links,.art-credit,.pub-toc,.cv-tabs,summary {font-family:var(--sans); font-size:1.0625rem}
 .site-header {min-height:5.2rem}
 .wordmark {display:inline-flex; align-items:center; gap:1rem; min-height:44px; text-decoration:none; font:400 1.4rem/1.1 var(--serif); letter-spacing:-.005em}
 .wordmark img {display:block}
@@ -57,7 +58,7 @@ h4 {font-weight:600}
 .intro {display:grid; grid-template-columns:auto 1fr; column-gap:clamp(1.6rem,2.8vw,2.6rem); padding:clamp(3rem,5vw,5.2rem) 0 clamp(1.65rem,2.65vw,3rem)}
 .intro img {grid-column:1; grid-row:1 / 5; align-self:start; margin-top:.5rem; width:clamp(8rem,11.3vw,10rem); height:auto; aspect-ratio:1; object-fit:cover}
 .role {font:400 clamp(1.2rem,1.7vw,1.5rem)/1.35 var(--serif); color:var(--gold); margin:.55rem 0 1rem; text-wrap:balance}
-.bio,.page-lede,.cv-summary {font-size:1.1875rem; text-wrap:pretty}
+.bio,.page-lede,.cv-summary {font-size:1.25rem; text-wrap:pretty}
 .bio,.page-lede {max-width:min(52ch,42vw)}
 .profiles {margin-top:1.4rem}
 .profiles a,.page-actions a {text-decoration-color:#deb475; text-underline-offset:.34em}
@@ -71,12 +72,13 @@ h4 {font-weight:600}
 .gallery {padding-top:clamp(2.75rem,5vw,4.5rem)}
 .gallery > h2 {color:var(--muted); font-size:clamp(1.3rem,1.8vw,1.55rem)}
 .study {scroll-margin-top:1.5rem; padding-top:clamp(1.6rem,2.6vw,2.4rem)}
-.study + .study {margin-top:clamp(3.5rem,6.5vw,6rem); border-top:1px solid var(--rule)}
-.study-head {display:grid; grid-template-columns:5fr 7fr; column-gap:var(--gap); align-items:start; margin-bottom:clamp(1.4rem,2.4vw,2.2rem)}
-.study-head h3 a {color:inherit; text-decoration:none}
-.study-head h3 a:hover {color:var(--navy)}
-.finding {max-width:66ch; text-wrap:pretty; padding-top:.3rem}
-.player {font:400 1.125rem/1.3 var(--serif); background:white}
+.study + .study {margin-top:clamp(2.75rem,4.5vw,4rem); border-top:1px solid var(--rule)}
+.study {display:grid; grid-template-columns:minmax(0,23.5rem) minmax(0,1fr); column-gap:clamp(2rem,4.5vw,4.5rem); align-items:start}
+.study h3 a {color:inherit; text-decoration:none}
+.study h3 a:hover {color:var(--navy)}
+.finding {margin-top:.9rem; text-wrap:pretty; hyphens:manual}
+.study .refs {margin-top:.8rem}
+.player {font:400 1.0625rem/1.3 var(--sans); background:white}
 .frame-inner {position:relative}
 .frame {position:relative; margin-bottom:1.25rem}
 video {width:100%; aspect-ratio:1280/600; height:auto; display:block; cursor:pointer}
@@ -90,7 +92,7 @@ video {width:100%; aspect-ratio:1280/600; height:auto; display:block; cursor:poi
 .player sub {font-size:.72em; line-height:0}
 .legend {display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:.85rem 1.45rem; padding-bottom:.9rem}
 .legend .condition {margin-right:auto}
-.scale {min-width:10rem; width:24%; display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; font-variant-numeric:lining-nums tabular-nums}
+.scale {min-width:11rem; width:32%; display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; font-variant-numeric:lining-nums tabular-nums}
 .scale span:first-child {text-align:left}
 .scale span:last-child {text-align:right}
 .scale::before {content:""; grid-column:1/-1; height:.6rem; margin-bottom:.25rem; background:var(--ramp)}
@@ -107,15 +109,14 @@ video {width:100%; aspect-ratio:1280/600; height:auto; display:block; cursor:poi
 dialog {padding:1.25rem; width:min(98vw, 135vh, 100rem); max-width:none; border:0; max-height:98dvh; color:var(--ink)}
 dialog::backdrop {background:#111b30cb}
 body:has(dialog[open]) {overflow:hidden}
-dialog .player {font-size:1.25rem}
+dialog .player {font-size:1.375rem}
 dialog .controls {position:sticky; bottom:0; background:white}
-figcaption {margin-top:.9rem; font-size:1.0625rem; line-height:1.55; color:var(--muted); max-width:78ch; text-wrap:pretty}
-.study-foot {display:flex; justify-content:space-between; align-items:baseline; gap:.2rem 2rem; margin-top:.6rem; font-size:1.0625rem}
+figcaption {margin-top:.5rem; font:1.0625rem/1.5 var(--sans); color:var(--muted); text-wrap:pretty}
 .refs {flex:none}
 .refs a {padding:.4rem 0}
 summary {cursor:pointer; color:var(--navy); padding-block:.4rem; width:fit-content}
-details p {max-width:70ch; margin:.3rem 0 0; color:var(--muted)}
-.software {display:grid; grid-template-columns:5fr 7fr; column-gap:var(--gap); margin-top:clamp(3.5rem,6.5vw,6rem); border-top:1px solid var(--rule); padding:clamp(1.6rem,2.6vw,2.4rem) 0 1rem}
+details p {margin:.2rem 0 0; font:1.0625rem/1.5 var(--sans); color:var(--muted)}
+.software {display:grid; grid-template-columns:minmax(0,23.5rem) minmax(0,1fr); column-gap:clamp(2rem,4.5vw,4.5rem); margin-top:clamp(2.75rem,4.5vw,4rem); border-top:1px solid var(--rule); padding:clamp(1.6rem,2.6vw,2.4rem) 0 1rem}
 .software p {max-width:66ch; text-wrap:pretty}
 .software .refs {margin-top:.7rem}
 
@@ -133,14 +134,14 @@ details p {max-width:70ch; margin:.3rem 0 0; color:var(--muted)}
 .pub h3 {font-size:1.35rem; line-height:1.32; text-wrap:pretty; letter-spacing:-.005em}
 .pub h3 a {color:inherit; text-decoration:none}
 .pub h3 a:hover {color:var(--navy); text-decoration:underline}
-.pub-authors {margin-top:.45rem}
+.pub-authors {margin-top:.45rem; color:var(--ink)}
 .pub-authors strong,.cv-list strong {font-weight:600}
 .pub-links {margin-top:.35rem}
-.pub-meta,.cv-place,.cv-date {color:var(--muted); font-size:1.0625rem}
+.pub-authors,.pub-meta,.cv-place,.cv-date {font-family:var(--sans); color:var(--muted); font-size:1.0625rem}
 
 /* CV */
 .cv-tabs {border-bottom:1px solid var(--rule)}
-.cv-tabs button {min-height:60px; font-size:1.125rem; color:var(--muted)}
+.cv-tabs button {min-height:60px; color:var(--muted)}
 .cv-tabs button[aria-selected=true] {box-shadow:inset 0 -2px var(--navy); color:var(--navy)}
 .cv-summary {margin-top:2.2rem; max-width:72ch}
 .cv-columns {display:grid; grid-template-columns:1.45fr 1fr; gap:var(--gap)}
@@ -178,8 +179,10 @@ details p {max-width:70ch; margin:.3rem 0 0; color:var(--muted)}
   .profiles {column-gap:1.15rem}
 }
 @media(max-width:55rem) {
-  .study-head,.software,.cv-columns,#panel-academic .cv-item {display:block}
-  .finding,.software p {padding-top:.7rem}
+  .study,.software,.cv-columns,#panel-academic .cv-item {display:block}
+  .study figure {margin-top:1.4rem; max-width:44rem}
+  .finding,.software p {max-width:62ch}
+  .software p {padding-top:.7rem}
   .intro {grid-template-columns:6.25rem 1fr; column-gap:1.4rem; padding:2.6rem 0 1rem}
   .intro img {width:100%; grid-row:1/3; margin-top:.15rem}
   .bio,.profiles {grid-column:1/-1}
@@ -190,10 +193,10 @@ details p {max-width:70ch; margin:.3rem 0 0; color:var(--muted)}
   .hero-band::before {background:linear-gradient(180deg,#151811a1,transparent 22%,#10150ec9 82%),linear-gradient(90deg,#101511d9,#141910ab 52%,#181b1414 100%)}
 }
 @media(max-width:40rem) {
-  body {font-size:1.0625rem}
+  body {font-size:1.125rem}
   .shell {width:90%}
   .site-nav,.profiles,.page-actions,.pub-toc,.footer-links {gap:.3rem 1.15rem}
-  .bio,.page-lede,.cv-summary {font-size:1.0938rem}
+  .bio,.page-lede,.cv-summary {font-size:1.125rem}
   .player {font-size:1rem}
   .frame {margin-bottom:2.3rem}
   .frame:not(:has(.tick)) {margin-bottom:.8rem}
@@ -201,7 +204,6 @@ details p {max-width:70ch; margin:.3rem 0 0; color:var(--muted)}
   .legend {gap:.5rem; display:grid; grid-template-columns:1fr; padding-bottom:.5rem}
   .scale {width:100%}
   .controls {gap:.7rem}
-  .study-foot {display:block}
   .refs {gap:0 1.4rem}
   .pub {display:block}
   .pub h3 {margin-top:.2rem; font-size:1.25rem}

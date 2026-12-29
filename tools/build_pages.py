@@ -7,7 +7,7 @@ from studies import STUDIES
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL = "f.m.martins@tudelft.nl"
 GH = "https://github.com/EngFlavioMartins/"
-STYLE = "/assets/styles.css?v=20261229"
+STYLE = "/assets/styles.css?v=20261229b"
 PROFILES = [("GitHub", "https://github.com/EngFlavioMartins"),
             ("Google Scholar", "https://scholar.google.com/citations?user=WZXamCcAAAAJ&hl=en"),
             ("ORCID", "https://orcid.org/0000-0002-1374-5760"),
@@ -92,7 +92,6 @@ def head(title, description, extra=""):
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/logo-180.png" />
     <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{STYLE}" />
     <script src="/assets/site.js?v=20261229" defer></script>{extra}
   </head>
@@ -434,10 +433,11 @@ def study(d):
     scale = "".join(f"<span>{t}</span>" for t in d["ticks"])
     return f"""
         <article class="study {name}" id="{slug}" aria-labelledby="title-{name}">
-          {alias}<header class="study-head">
+          <div class="study-text">{alias}
             <h3 id="title-{name}"><a href="#{slug}">{d["title"]}</a></h3>
             <p class="finding">{escape(d["finding"])}</p>
-          </header>
+            <div class="refs">{"".join(links)}</div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -464,11 +464,8 @@ def study(d):
               <p class="error" hidden>Playback unavailable. {a('Open the MP4', path + '.mp4')}.</p>
             </div>
             <figcaption id="caption-{name}">{escape(d["caption"])}</figcaption>
-          </figure>
-          <div class="study-foot">
             <details><summary>About the figure</summary><p>{escape(d["note"])}</p></details>
-            <div class="refs">{"".join(links)}</div>
-          </div>
+          </figure>
         </article>"""
 
 

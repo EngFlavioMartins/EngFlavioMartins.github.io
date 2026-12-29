@@ -10,8 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/logo-180.png" />
     <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261229" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261229b" />
     <script src="/assets/site.js?v=20261229" defer></script>
   </head>
   <body>
@@ -49,10 +48,11 @@
       <section class="gallery" aria-labelledby="work-heading">
         <h2 id="work-heading">Selected research</h2>
         <article class="study rotor" id="lifting-line-solver" aria-labelledby="title-rotor">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-rotor"><a href="#lifting-line-solver">The helical wake of a wind turbine rotor</a></h3>
-            <p class="finding">Each blade of a rotor leaves a sheet of vorticity behind it, which winds into a helix. This lifting-line solver estimates the load along the blades by adjusting the circulation until the force on each section agrees with the airfoil data.</p>
-          </header>
+            <p class="finding">The vortices shed by a turbine blade wind into a helix behind the rotor, and they change the load on the blades that shed them. This lifting-line solver finds the two together, adjusting the circulation along each blade until the forces agree with the airfoil data.</p>
+            <div class="refs"><a href="https://github.com/EngFlavioMartins/lifting-line-solver" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -78,18 +78,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/rotor.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-rotor">Wake of a three-bladed rotor during one blade passage. Orange filaments trail from the blade tips and navy filaments from the region near the hub.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-rotor">The wake during one blade passage, with tip vortices in orange and vortices from near the hub in navy.</figcaption>
             <details><summary>About the figure</summary><p>Lifting-line model with a prescribed wake. The colour gives signed trailing circulation, with tip vortices positive. Only filaments above the 4% threshold are shown.</p></details>
-            <div class="refs"><a href="https://github.com/EngFlavioMartins/lifting-line-solver" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study wing" id="regenerative-wakes" aria-labelledby="title-wing">
-          <span id="openfoam-actuator-surface"></span><header class="study-head">
+          <div class="study-text"><span id="openfoam-actuator-surface"></span>
             <h3 id="title-wing"><a href="#regenerative-wakes">Faster wake recovery with lifting wings</a></h3>
-            <p class="finding">In the configurations we modelled, the wake recovered faster when the rotors carried lifting wings. The tip vortices of the wings lifted slower air out of the wake and drew faster air down from above.</p>
-          </header>
+            <p class="finding">A wind farm loses power when turbines stand in each other’s slow wakes. We added lifting wings to multirotor systems so that their tip vortices push the slow air up and draw faster air down from above. In the configurations we modelled, the wake recovered faster.</p>
+            <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/openfoam-actuator-surface" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -115,18 +113,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/wing.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-wing">Flow behind four lifting wings. The orange streamlines rise with the wake, and the blue sections show the velocity deficit one, four, seven and ten rotor diameters downstream.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-wing">Streamlines rising behind four lifting wings. The blue sections show the velocity deficit one, four, seven and ten diameters downstream.</figcaption>
             <details><summary>About the figure</summary><p>Steady OpenFOAM case. The moving dots trace direction at a uniform display speed along each path. Their speed does not measure local air velocity.</p></details>
-            <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/openfoam-actuator-surface" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study scan" id="openfoam-postprocessing" aria-labelledby="title-scan">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-scan"><a href="#openfoam-postprocessing">Cross-sections of a multirotor wake</a></h3>
-            <p class="finding">This Python code reads OpenFOAM cell data and samples it on a regular grid. The snapshot used here is included with the code, so the sections can be reproduced.</p>
-          </header>
+            <p class="finding">OpenFOAM stores its results on the cells of the simulation mesh, which makes them awkward to plot and compare. This Python code samples them on a regular grid. The snapshot shown here comes with the code, so anyone can reproduce the sections.</p>
+            <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/openfoam-postprocessing" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -152,18 +148,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/scan.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-scan">A sampling plane moves downstream through the wake. Darker blue marks slower flow, and six faint sections stay in place for comparison.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-scan">A sampling plane moving downstream through a wake. Darker blue marks slower flow.</figcaption>
             <details><summary>About the figure</summary><p>Spatial scan of one OpenFOAM snapshot, resampled with five-neighbour linear radial basis interpolation. The translucent surface marks a velocity deficit of 0.14.</p></details>
-            <div class="refs"><a href="https://doi.org/10.5194/wes-10-41-2025" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/openfoam-postprocessing" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study plate" id="unsteady-vortex-source-solver" aria-labelledby="title-plate">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-plate"><a href="#unsteady-vortex-source-solver">The vortex street of a plunging plate</a></h3>
-            <p class="finding">At each time step the panel solver releases a vortex from the trailing edge to conserve circulation. The wake then rolls up under its own induced velocity.</p>
-          </header>
+            <p class="finding">A plate that moves up and down in a stream leaves a trail of vortices. At each time step, this panel solver releases a new vortex from the trailing edge to conserve circulation, and the wake rolls up under the velocity that the vortices induce on one another.</p>
+            <div class="refs"><a href="https://github.com/EngFlavioMartins/unsteady-vortex-source-solver" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -189,18 +183,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/plate.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-plate">The plate moves up and down by a fifth of its chord. Vortices of opposite sign roll up into a reverse von Kármán street.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-plate">The plate plunges by a fifth of its chord and leaves a reverse von Kármán street.</figcaption>
             <details><summary>About the figure</summary><p>Computed vortex trajectories in a frame following the streamwise motion of the plate. The display uses Gaussian cores with a width of 0.07 chord.</p></details>
-            <div class="refs"><a href="https://github.com/EngFlavioMartins/unsteady-vortex-source-solver" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study viv" id="work-viv" aria-labelledby="title-viv">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-viv"><a href="#work-viv">Vortex-induced vibration of a cylinder</a></h3>
-            <p class="finding">Over a range of flow speeds, an elastically mounted cylinder moves in step with its own vortex shedding. We studied how damping and Reynolds number change the amplitude of that motion.</p>
-          </header>
+            <p class="finding">Over a range of flow speeds, a cylinder on springs starts to vibrate in step with the vortices it sheds. Marine risers can behave in the same way. We studied how damping and Reynolds number change the amplitude of the motion.</p>
+            <div class="refs"><a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Paper in Mechanical Sciences</a><a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Paper in Marine Structures</a><a href="https://github.com/EngFlavioMartins/vortex-induced-vibration" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -226,18 +218,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/viv.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-viv">Vortices separate alternately from a cylinder that moves across the flow. Navy marks clockwise rotation and orange marks anticlockwise rotation.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-viv">Vortices shed by a cylinder that moves across the flow. Navy turns clockwise and orange turns anticlockwise.</figcaption>
             <details><summary>About the figure</summary><p>Coarse two-dimensional OpenFOAM rerun, extruded spanwise for visibility. Intermediate frames interpolate sampled fields. The tubes depict a normalised Q level of 0.6.</p></details>
-            <div class="refs"><a href="https://doi.org/10.1016/j.ijmecsci.2019.03.024" rel="noreferrer">Paper in Mechanical Sciences</a><a href="https://doi.org/10.1016/j.marstruc.2019.01.005" rel="noreferrer">Paper in Marine Structures</a><a href="https://github.com/EngFlavioMartins/vortex-induced-vibration" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study cavity" id="cavity-flow" aria-labelledby="title-cavity">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-cavity"><a href="#cavity-flow">Flow in a lid-driven cavity</a></h3>
-            <p class="finding">The solver uses a staggered grid and a pressure projection to keep the flow incompressible. I checked its velocity profiles against the benchmark of Ghia, Ghia and Shin (1982).</p>
-          </header>
+            <p class="finding">The flow in a box with a sliding lid is a classic test for a new flow solver. I wrote this one with a staggered grid and a pressure projection that keeps the flow incompressible, and checked its velocity profiles against the results of Ghia, Ghia and Shin (1982).</p>
+            <div class="refs"><a href="https://github.com/EngFlavioMartins/cavity-flow" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -263,18 +253,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/cavity.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-cavity">Flow in a square cavity with a moving lid at a Reynolds number of 1,000. The left panel shows the vortex growing from the top right corner, and the right panel shows the final flow.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-cavity">The first vortex growing from the top right corner, beside the final flow, at a Reynolds number of 1,000.</figcaption>
             <details><summary>About the figure</summary><p>The 128 × 128 solver starts from rest. Early times are sampled more frequently. Short curves on the left show the instantaneous flow direction. The right panel stays fixed.</p></details>
-            <div class="refs"><a href="https://github.com/EngFlavioMartins/cavity-flow" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study csc" id="work-csc" aria-labelledby="title-csc">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-csc"><a href="#work-csc">Finding vortices in sparse particle tracks</a></h3>
-            <p class="finding">In our measurements, vortex detection deteriorated rapidly once the average particle spacing exceeded about 15% of the size of the structure. Track length had much less influence.</p>
-          </header>
+            <p class="finding">Particle tracking often gives only a few scattered tracks, so how many are enough to find a vortex? In our measurements, detection became much worse once the average distance between particles exceeded about 15% of the size of the structure. The length of the tracks mattered much less.</p>
+            <div class="refs"><a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/coherent-structure-colouring" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -300,18 +288,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/csc.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-csc">Two upstream views of the same wake behind an Ahmed body, with 400 tracks on the left and 1,197 on the right. The orange tracks surround the trailing vortex.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-csc">The same wake behind an Ahmed body, looking upstream, with 400 tracks on the left and 1,197 on the right.</figcaption>
             <details><summary>About the figure</summary><p>Measured ten-sample tracks, interpolated for playback. Coherent-structure colouring is computed separately for each set and scaled by its own 2nd and 98th percentiles.</p></details>
-            <div class="refs"><a href="https://doi.org/10.1007/s00348-021-03135-5" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/coherent-structure-colouring" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study voronoi" id="voronoi-coherence" aria-labelledby="title-voronoi">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-voronoi"><a href="#voronoi-coherence">Coherent motion from Voronoi neighbours</a></h3>
-            <p class="finding">The method groups flow tracers by how long they stay neighbours. The number of groups does not have to be chosen in advance.</p>
-          </header>
+            <p class="finding">Particles that travel together tend to stay neighbours. This method uses that idea to divide a flow into coherent regions, based on how long the tracers remain next to one another. It does not need the number of regions in advance.</p>
+            <div class="refs"><a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">Preprint</a><a href="https://github.com/EngFlavioMartins/voronoi-coherent-structures" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -337,18 +323,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/voronoi.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-voronoi">Tracers carried by a double gyre. Each cell keeps the colour assigned from its neighbours over the full record, even as its shape changes.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-voronoi">Tracers in a double gyre. Each cell keeps the colour of its group while its shape changes.</figcaption>
             <details><summary>About the figure</summary><p>The 784 tracers span two forcing periods. The sign of the spectral coordinate is arbitrary. The colours distinguish coherent sets.</p></details>
-            <div class="refs"><a href="https://arxiv.org/abs/2103.09884" rel="noreferrer">Preprint</a><a href="https://github.com/EngFlavioMartins/voronoi-coherent-structures" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study truss" id="work-truss" aria-labelledby="title-truss">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-truss"><a href="#work-truss">Minimum-mass truss sizing</a></h3>
-            <p class="finding">In a statically determinate truss, the member forces depend linearly on the cross-sectional areas, even with self-weight. Linear programming can therefore find the lightest design within the stress limits.</p>
-          </header>
+            <p class="finding">In a statically determinate truss, the force in each member depends linearly on the cross-sectional areas, even when the structure carries its own weight. The lightest design within the stress limits can therefore be found with linear programming.</p>
+            <div class="refs"><a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/truss-sizing-optimisation" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -374,18 +358,16 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/truss.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-truss">The upper truss has the same area in every member. The lower truss has the same total mass, redistributed so that the stress falls where members thicken.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-truss">Two trusses of equal mass. The upper one has uniform members. In the lower one, material has been redistributed to reduce the stress.</figcaption>
             <details><summary>About the figure</summary><p>Both end designs have the same total mass. Intermediate areas interpolate geometrically, with stress recomputed at each step. The frames compare the two designs. They do not show optimisation iterations.</p></details>
-            <div class="refs"><a href="https://doi.org/10.1007/s13296-018-0194-8" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/truss-sizing-optimisation" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
         <article class="study orbit" id="celestial-dynamics" aria-labelledby="title-orbit">
-          <header class="study-head">
+          <div class="study-text">
             <h3 id="title-orbit"><a href="#celestial-dynamics">An orbit in the Earth–Moon system</a></h3>
-            <p class="finding">In a rotating frame, Earth and the Moon stay fixed. The zero-velocity curve then bounds the region a third body can reach at a given value of the Jacobi constant.</p>
-          </header>
+            <p class="finding">Seen from a frame that rotates with Earth and the Moon, both bodies stand still and the path of a third one becomes easier to study. Its energy, expressed by the Jacobi constant, sets a boundary that it cannot cross.</p>
+            <div class="refs"><a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/celestial-dynamics" rel="noreferrer">Code</a></div>
+          </div>
           <figure>
             <div class="player">
               <div class="frame"><div class="frame-inner">
@@ -411,12 +393,9 @@
               </div>
               <p class="error" hidden>Playback unavailable. <a href="/assets/figures/orbit.mp4">Open the MP4</a>.</p>
             </div>
-            <figcaption id="caption-orbit">The orange path is the orbit of the third body and the navy line is the zero-velocity curve. The five silver points are the Lagrange points.</figcaption>
-          </figure>
-          <div class="study-foot">
+            <figcaption id="caption-orbit">An orbit in orange, inside the zero-velocity curve in navy. The silver points are the five Lagrange points.</figcaption>
             <details><summary>About the figure</summary><p>Circular restricted three-body model with a Jacobi constant of 3.2. The potential surface has logarithmically compressed depth. Height represents potential. The orbit lies in a plane.</p></details>
-            <div class="refs"><a href="https://doi.org/10.1590/1806-9126-rbef-2017-0174" rel="noreferrer">Paper</a><a href="https://github.com/EngFlavioMartins/celestial-dynamics" rel="noreferrer">Code</a></div>
-          </div>
+          </figure>
         </article>
       </section>
       <article id="work-openonda" class="software">
