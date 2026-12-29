@@ -70,7 +70,7 @@ class FindingsTests(unittest.TestCase):
 
     def test_main_palette_contrast(self):
         css = (ROOT / 'assets/styles.css').read_text()
-        for name in ('ink', 'muted', 'navy'):
+        for name in ('ink', 'label', 'muted', 'quiet', 'navy'):
             colour = re.search(rf'--{name}:\s*(#[0-9a-f]{{6}})', css)[1]
             rgb = [int(colour[i:i+2], 16)/255 for i in (1, 3, 5)]
             linear = [v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4 for v in rgb]

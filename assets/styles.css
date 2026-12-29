@@ -1,17 +1,16 @@
-/* Source Serif 4 for reading text and headings, Source Sans 3 for labels and controls. Upright styles only. */
+/* Source Serif 4 throughout, upright only. Captions, labels and notes differ from the body in size and grey. */
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-latin.woff2) format("woff2"); font-weight:300 600; font-display:swap}
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-greek.woff2) format("woff2"); font-weight:300 600; font-display:swap; unicode-range:U+0391-03C9}
 @font-face {font-family:"Source Serif"; src:url(/assets/fonts/source-serif-4-math.woff2) format("woff2"); font-weight:300 600; font-display:swap; unicode-range:U+221E}
-@font-face {font-family:"Source Sans"; src:url(/assets/fonts/source-sans-3-latin.woff2) format("woff2"); font-weight:400 700; font-display:swap}
-@font-face {font-family:"Source Sans"; src:url(/assets/fonts/source-sans-3-greek.woff2) format("woff2"); font-weight:400 700; font-display:swap; unicode-range:U+0391-03C9}
 :root {
   --ink:#161b24;
-  --muted:#48515e;
+  --label:#363f4b;
+  --muted:#4d5663;
+  --quiet:#626b78;
   --navy:#1f3f99;
   --rule:#d8dce3;
   --gold:#f3ce91;
   --serif:"Source Serif", Georgia, serif;
-  --sans:"Source Sans", "Helvetica Neue", Arial, sans-serif;
   --rail:clamp(14rem, 23vw, 18rem);
   --gap:clamp(2rem, 4vw, 4.5rem);
 }
@@ -46,7 +45,7 @@ h4 {font-weight:600}
   background:linear-gradient(180deg,rgba(13,17,14,.74),rgba(13,17,14,.42) 14%,transparent 32%,transparent 66%,rgba(12,15,12,.64)),
              linear-gradient(90deg,rgba(12,19,17,.94),rgba(17,22,18,.82) 31%,rgba(17,21,17,.68) 51%,rgba(17,21,17,.51) 60%,rgba(18,19,14,.08) 74%,transparent);
 }
-.site-nav,.profiles,.page-actions,.refs,.pub-links,.footer-links,.art-credit,.pub-toc,.cv-tabs,summary {font-family:var(--sans); font-size:1.0625rem}
+.site-nav,.profiles,.page-actions,.refs,.pub-links,.footer-links,.art-credit,.pub-toc,.cv-tabs,summary {font-size:1.0625rem}
 .site-header {min-height:5.2rem}
 .wordmark {display:inline-flex; align-items:center; gap:1rem; min-height:44px; text-decoration:none; font:400 1.4rem/1.1 var(--serif); letter-spacing:-.005em}
 .wordmark img {display:block}
@@ -78,7 +77,7 @@ h4 {font-weight:600}
 .study h3 a:hover {color:var(--navy)}
 .finding {margin-top:.9rem; text-wrap:pretty; hyphens:manual}
 .study .refs {margin-top:.8rem}
-.player {font:400 1.0625rem/1.3 var(--sans); background:white}
+.player {font:400 1rem/1.3 var(--serif); color:var(--label); background:white}
 .frame-inner {position:relative}
 .frame {position:relative; margin-bottom:1.25rem}
 video {width:100%; aspect-ratio:1280/600; height:auto; display:block; cursor:pointer}
@@ -98,7 +97,7 @@ video {width:100%; aspect-ratio:1280/600; height:auto; display:block; cursor:poi
 .scale::before {content:""; grid-column:1/-1; height:.6rem; margin-bottom:.25rem; background:var(--ramp)}
 .signed {--ramp:linear-gradient(to right,#1f3f99 0% 6.25%, #3d59a7 6.25% 12.5%, #5b72b4 12.5% 18.75%, #798cc2 18.75% 25%, #96a5cf 25% 31.25%, #b4bfdd 31.25% 37.5%, #d2d9eb 37.5% 43.75%, #f0f2f8 43.75% 50%, #fdf3f0 50% 56.25%, #f9dcd2 56.25% 62.5%, #f5c5b4 62.5% 68.75%, #f1ae96 68.75% 75%, #ee9777 75% 81.25%, #ea8059 81.25% 87.5%, #e6693b 87.5% 93.75%, #e2521d 93.75% 100%)}
 .blue {--ramp:linear-gradient(to right,#f0f4fa 0% 6.25%, #e5edf8 6.25% 12.5%, #d9e6f5 12.5% 18.75%, #cedef3 18.75% 25%, #c0d6f0 25% 31.25%, #aecbec 31.25% 37.5%, #9bc0e9 37.5% 43.75%, #88b5e5 43.75% 50%, #72ace1 50% 56.25%, #59a3dc 56.25% 62.5%, #3f9ad7 62.5% 68.75%, #2591d2 68.75% 75%, #1f7fc6 75% 81.25%, #1f6ab7 81.25% 87.5%, #1f54a8 87.5% 93.75%, #1f3f99 93.75% 100%)}
-.controls {display:flex; align-items:center; gap:1.1rem; font:1rem/1.4 var(--sans); color:var(--muted)}
+.controls {display:flex; align-items:center; gap:1.1rem; font:1rem/1.4 var(--serif); color:var(--quiet)}
 .controls output {font-variant-numeric:tabular-nums}
 .controls button {min-width:3.6rem; text-align:left}
 .controls .zoom {text-align:right}
@@ -111,11 +110,12 @@ dialog::backdrop {background:#111b30cb}
 body:has(dialog[open]) {overflow:hidden}
 dialog .player {font-size:1.375rem}
 dialog .controls {position:sticky; bottom:0; background:white}
-figcaption {margin-top:.5rem; font:1.0625rem/1.5 var(--sans); color:var(--muted); text-wrap:pretty}
+figcaption {margin-top:.5rem; font-size:1.0625rem; line-height:1.5; color:var(--quiet); text-wrap:pretty}
 .refs {flex:none}
 .refs a {padding:.4rem 0}
 summary {cursor:pointer; color:var(--navy); padding-block:.4rem; width:fit-content}
-details p {margin:.2rem 0 0; font:1.0625rem/1.5 var(--sans); color:var(--muted)}
+details p {margin:.2rem 0 0; font-size:1rem; line-height:1.5; color:var(--quiet)}
+figure summary {font-size:1rem}
 .software {display:grid; grid-template-columns:minmax(0,23.5rem) minmax(0,1fr); column-gap:clamp(2rem,4.5vw,4.5rem); margin-top:clamp(2.75rem,4.5vw,4rem); border-top:1px solid var(--rule); padding:clamp(1.6rem,2.6vw,2.4rem) 0 1rem}
 .software p {max-width:66ch; text-wrap:pretty}
 .software .refs {margin-top:.7rem}
@@ -137,7 +137,8 @@ details p {margin:.2rem 0 0; font:1.0625rem/1.5 var(--sans); color:var(--muted)}
 .pub-authors {margin-top:.45rem; color:var(--ink)}
 .pub-authors strong,.cv-list strong {font-weight:600}
 .pub-links {margin-top:.35rem}
-.pub-authors,.pub-meta,.cv-place,.cv-date {font-family:var(--sans); color:var(--muted); font-size:1.0625rem}
+.pub .pub-meta,.cv-date {color:var(--quiet); font-size:1rem}
+.pub-authors,.pub-meta,.cv-place,.cv-date {color:var(--muted); font-size:1.0625rem}
 
 /* CV */
 .cv-tabs {border-bottom:1px solid var(--rule)}

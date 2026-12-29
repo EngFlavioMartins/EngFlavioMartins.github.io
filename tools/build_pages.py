@@ -7,7 +7,7 @@ from studies import STUDIES
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL = "f.m.martins@tudelft.nl"
 GH = "https://github.com/EngFlavioMartins/"
-STYLE = "/assets/styles.css?v=20261229b"
+STYLE = "/assets/styles.css?v=20261229c"
 PROFILES = [("GitHub", "https://github.com/EngFlavioMartins"),
             ("Google Scholar", "https://scholar.google.com/citations?user=WZXamCcAAAAJ&hl=en"),
             ("ORCID", "https://orcid.org/0000-0002-1374-5760"),
