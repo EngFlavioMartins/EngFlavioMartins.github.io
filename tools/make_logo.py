@@ -1,109 +1,106 @@
-"""Make the site logo: the two palm trees of the header painting, darkened, with "FM" on top.
+"""Make the FM monogram: Source Serif 4 capitals, with the arm of the F running into the serif of the M.
 
-The painting is Nicola Facchinetti, "Lagoa Rodrigo de Freitas, Rio de Janeiro", c. 1884 (public domain,
-Wikimedia Commons), read from assets/hero/facchinetti-lagoa-2400.webp. The letters are Source Serif Pro
-Bold (SIL Open Font Licence), converted to outlines so the logo looks the same everywhere.
-Writes assets/logo.svg (rounded square, image embedded) and assets/logo-180.png and assets/favicon-32.png.
-Run:  python3 tools/make_logo.py   (needs numpy, Pillow and matplotlib)
+Reads assets/fonts/source-serif-4-latin.woff2 (SIL Open Font Licence) and converts the letters to outlines.
+Writes assets/logo-mark.svg (white letters, for the header and footer), assets/logo.svg (navy tile, for the
+browser tab), assets/logo-180.png and assets/favicon-32.png.
+Run:  python3 tools/make_logo.py   (needs fonttools, brotli, skia-pathops and Pillow)
 """
-import base64
-import io
 from pathlib import Path
 
-import numpy as np
-from matplotlib.font_manager import FontProperties
-from matplotlib.path import Path as MPath
-from matplotlib.textpath import TextPath
+import pathops
+from fontTools.pens.basePen import BasePen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1]
-FONT = "/usr/local/texlive/2025/texmf-dist/fonts/opentype/adobe/sourceserifpro/SourceSerifPro-Bold.otf"
-CROP = (0.685, 0.02, 0.62)          # left edge and top as fractions of the painting, side as a fraction of its height
-DARKEN = 0.38                        # blend towards the site's near-black, so the white letters read
-RADIUS = 14 / 64                     # corner radius as a fraction of the side, as the previous logo
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+NAVY = "#1b2f63"
 
 
-def crop(size):
-    im = Image.open(ROOT / "assets/hero/facchinetti-lagoa-2400.webp").convert("RGB")
-    W, H = im.size
-    side = int(CROP[2] * H)
-    x0, y0 = int(CROP[0] * W), int(CROP[1] * H)
-    c = np.asarray(im.crop((x0, y0, x0 + side, y0 + side)).resize((size, size), Image.LANCZOS)).astype(float) / 255
-    c = c * (1 - DARKEN) + np.array([8, 11, 13]) / 255 * DARKEN
-    return Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8))
+def rectangle(x0, y0, x1, y1):
+    path = pathops.Path()
+    pen = path.getPen()
+    pen.moveTo((x0, y0))
+    for point in ((x1, y0), (x1, y1), (x0, y1)):
+        pen.lineTo(point)
+    pen.closePath()
+    return path
 
 
-def letters():
-    """SVG path data for "FM", centred in a 64-unit box with the cap height filling ~40 % of it."""
-    tp = TextPath((0, 0), "FM", size=1, prop=FontProperties(fname=FONT))
-    v = tp.vertices.copy()
-    (x0, y0), (x1, y1) = v.min(0), v.max(0)
-    s = 26.5 / (y1 - y0)                               # cap height 26.5 units of 64
-    v = (v - [(x0 + x1) / 2, (y0 + y1) / 2]) * s
-    v[:, 1] = -v[:, 1]                                 # SVG y points down
-    v += 32
-    out, i = [], 0
-    codes = tp.codes
-    while i < len(codes):
-        c = codes[i]
-        if c == MPath.MOVETO:
-            out.append(f"M{v[i, 0]:.2f} {v[i, 1]:.2f}"); i += 1
-        elif c == MPath.LINETO:
-            out.append(f"L{v[i, 0]:.2f} {v[i, 1]:.2f}"); i += 1
-        elif c == MPath.CURVE3:
-            out.append(f"Q{v[i, 0]:.2f} {v[i, 1]:.2f} {v[i + 1, 0]:.2f} {v[i + 1, 1]:.2f}"); i += 2
-        elif c == MPath.CURVE4:
-            out.append(f"C{v[i, 0]:.2f} {v[i, 1]:.2f} {v[i + 1, 0]:.2f} {v[i + 1, 1]:.2f} {v[i + 2, 0]:.2f} {v[i + 2, 1]:.2f}"); i += 3
-        elif c == MPath.CLOSEPOLY:
-            out.append("Z"); i += 1
-        else:
-            i += 1
-    return "".join(out)
+def monogram(weight, optical_size):
+    font = instancer.instantiateVariableFont(
+        TTFont(ASSETS / "fonts/source-serif-4-latin.woff2"), {"wght": weight, "opsz": optical_size})
+    glyphs, outlines = font.getGlyphSet(), font["glyf"]
+    f, m = outlines["F"], outlines["M"]
+    top, end = f.yMax, f.xMax
+    bar = 37 if weight < 500 else 60.5                   # thickness of the shared arm
+    letter = pathops.Path()
+    glyphs["F"].draw(letter.getPen(glyphSet=glyphs))
+    # Cut the hanging serif from the arm of the F, then extend the arm into the M.
+    letter = pathops.op(letter, rectangle(end - 110, top - 190, end + 20, top - bar), pathops.PathOp.DIFFERENCE)
+    shift = end - m.xMin - 40
+    second = pathops.Path()
+    glyphs["M"].draw(TransformPen(second.getPen(glyphSet=glyphs), (1, 0, 0, 1, shift, 0)))
+    result = pathops.op(letter, rectangle(end - 130, top - bar, shift + m.xMin + 90, top), pathops.PathOp.UNION)
+    result = pathops.op(result, second, pathops.PathOp.UNION)
+    return result
 
 
-def svg():
-    buf = io.BytesIO()
-    crop(160).save(buf, "JPEG", quality=82, optimize=True)
-    data = base64.b64encode(buf.getvalue()).decode()
-    r = RADIUS * 64
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" role="img" aria-label="Flavio Martins">
-  <defs><clipPath id="r"><rect width="64" height="64" rx="{r:g}"/></clipPath></defs>
-  <g clip-path="url(#r)">
-    <image width="64" height="64" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{data}"/>
-    <path d="{letters()}" fill="#ffffff"/>
-  </g>
-</svg>
-"""
+def placed(path, width, height, box_w, box_h):
+    """Transform that centres the letters at the given width or height, whichever is smaller."""
+    x0, y0, x1, y1 = path.bounds
+    s = min(width / (x1 - x0), height / (y1 - y0))
+    return (s, 0, 0, -s, box_w / 2 - s * (x0 + x1) / 2, box_h / 2 + s * (y0 + y1) / 2)
 
 
-def png(size, path):
-    """Raster copy for devices that want PNG icons, drawn from the same crop and outlines."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import PathPatch
-    from matplotlib.transforms import Affine2D
-    big = size * 4
-    fig = plt.figure(figsize=(1, 1), dpi=big)
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off()
-    ax.imshow(np.asarray(crop(big)), extent=[0, 64, 64, 0])
-    tp = TextPath((0, 0), "FM", size=1, prop=FontProperties(fname=FONT))
-    v = tp.vertices; (x0, y0), (x1, y1) = v.min(0), v.max(0); s = 26.5 / (y1 - y0)
-    t = Affine2D().translate(-(x0 + x1) / 2, -(y0 + y1) / 2).scale(s, -s).translate(32, 32)
-    ax.add_patch(PathPatch(t.transform_path(tp), facecolor="white", edgecolor="none"))
-    ax.set_xlim(0, 64); ax.set_ylim(64, 0)
-    fig.canvas.draw()
-    img = Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB")
-    plt.close(fig)
-    mask = Image.new("L", (big, big), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, big - 1, big - 1), int(RADIUS * big), fill=255)
-    out = Image.new("RGBA", (big, big), (0, 0, 0, 0)); out.paste(img, (0, 0), mask)
-    out.resize((size, size), Image.LANCZOS).save(path, optimize=True)
+def svg_data(path, transform):
+    pen = SVGPathPen(None, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+    path.draw(TransformPen(pen, transform))
+    return pen.getCommands()
+
+
+class Polygons(BasePen):
+    """Flatten the outlines for Pillow."""
+    def __init__(self):
+        super().__init__(None)
+        self.shapes = []
+
+    def _moveTo(self, p):
+        self.shapes.append([p])
+
+    def _lineTo(self, p):
+        self.shapes[-1].append(p)
+
+    def _curveToOne(self, b, c, d):
+        a = self.shapes[-1][-1]
+        for i in range(1, 13):
+            t = i / 12
+            u = 1 - t
+            self.shapes[-1].append(tuple(u**3*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t**3*d[k] for k in (0, 1)))
+
+
+def png(path, size, width, radius, name):
+    big = size * 8
+    image = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((0, 0, big - 1, big - 1), radius * big, fill=NAVY)
+    pen = Polygons()
+    path.draw(TransformPen(pen, placed(path, width * big, big, big, big)))
+    for shape in pen.shapes:
+        draw.polygon(shape, fill="white")
+    image.resize((size, size), Image.LANCZOS).save(ASSETS / name, optimize=True)
 
 
 if __name__ == "__main__":
-    (ROOT / "assets/logo.svg").write_text(svg())
-    png(180, ROOT / "assets/logo-180.png")
-    png(32, ROOT / "assets/favicon-32.png")
-    for f in ("logo.svg", "logo-180.png", "favicon-32.png"):
-        print(f"assets/{f}", f"{(ROOT / 'assets' / f).stat().st_size / 1e3:.1f} kB")
+    mark, small = monogram(400, 40), monogram(600, 14)
+    (ASSETS / "logo-mark.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 40" role="img" aria-label="FM">'
+        f'<path fill="#fffaf0" d="{svg_data(mark, placed(mark, 72, 40, 72, 40))}"/></svg>\n')
+    (ASSETS / "logo.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FM">'
+        f'<rect width="64" height="64" rx="8" fill="{NAVY}"/>'
+        f'<path fill="#fff" d="{svg_data(small, placed(small, 54, 64, 64, 64))}"/></svg>\n')
+    png(mark, 180, .7, 0, "logo-180.png")
+    png(small, 32, .86, .12, "favicon-32.png")

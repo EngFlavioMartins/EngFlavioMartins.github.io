@@ -2,52 +2,38 @@
   const gallery = document.querySelector('.gallery');
   if (!gallery) return;
   const studies = [...gallery.querySelectorAll('.study')];
-  const links = [...gallery.querySelectorAll('nav a')];
-  const select = gallery.querySelector('select');
-  const status = gallery.querySelector('[role=status]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
   const dialog = document.createElement('dialog');
   document.body.append(dialog);
-  let current;
   let closePlayer;
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     closePlayer();
   });
 
-  function fromHash() {
-    const target = document.getElementById(location.hash.slice(1));
-    return target?.closest('.study');
-  }
-
-  function show(next, save = false) {
-    if (current && current !== next) current.querySelector('video')?.pause();
-    current = next;
-    const video = next.querySelector('video');
-    if (!video.poster) video.poster = video.dataset.poster;
-    studies.forEach((study, i) => {
-      study.hidden = study !== next;
-      if (study === next) links[i].setAttribute('aria-current', 'true');
-      else links[i].removeAttribute('aria-current');
-    });
-    select.value = next.id;
-    status.textContent = next.querySelector('h3').textContent;
-    if (save && location.hash !== '#' + next.id) history.pushState({}, '', '#' + next.id);
-    if (save && gallery.getBoundingClientRect().top < 0) gallery.scrollIntoView();
-  }
-
-  links.forEach((link, i) => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    show(studies[i], true);
-  }));
-  select.addEventListener('change', () => show(studies[select.selectedIndex], true));
   window.addEventListener('hashchange', () => {
     if (dialog.open) closePlayer();
-    if (fromHash() || !location.hash) show(fromHash() || studies[0]);
   });
+
+  // Load each poster shortly before its post scrolls into view.
+  const posters = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
+    if (!isIntersecting) return;
+    target.poster = target.dataset.poster;
+    posters.unobserve(target);
+  }), {rootMargin: '150% 0px'});
+  // Play each figure once when most of it is visible. Pause it when it leaves the screen.
+  const played = new WeakSet();
+  const visible = new IntersectionObserver(entries => entries.forEach(({intersectionRatio, target}) => {
+    if (dialog.contains(target)) return;
+    if (intersectionRatio >= .7 && !calm && !played.has(target)) {
+      played.add(target);
+      target.play().catch(() => played.delete(target));
+    } else if (intersectionRatio < .1 && !target.paused) target.pause();
+  }), {threshold: [0, .1, .7]});
+
   const timestamp = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
 
-  studies.forEach((study, i) => {
+  studies.forEach(study => {
     const player = study.querySelector('.player');
     const video = player.querySelector('video');
     const play = player.querySelector('.play');
@@ -55,15 +41,6 @@
     const range = player.querySelector('input');
     const output = player.querySelector('output');
     const error = player.querySelector('.error');
-    study.querySelectorAll('[data-step]').forEach(button => {
-      button.addEventListener('click', () => {
-        const step = button.dataset.step;
-        const next = studies[(i + Number(step) + studies.length) % studies.length];
-        show(next, true);
-        next.querySelector('[data-step="' + step + '"]').focus({preventScroll: true});
-      });
-    });
-
     function playbackError() {
       error.hidden = false;
       play.textContent = 'Retry';
@@ -121,21 +98,17 @@
       closePlayer = () => {
         dialog.close();
         const playing = !video.paused;
-        if (current !== study) video.pause();
         parent.prepend(player);
         zoom.textContent = 'Enlarge';
         zoom.setAttribute('aria-expanded', 'false');
         zoom.focus({preventScroll: true});
-        if (playing && current === study) start();
+        if (playing) start();
       };
     });
     if (!dialog.showModal) zoom.hidden = true;
     video.controls = false;
     player.querySelector('.controls').hidden = false;
-    study.querySelector('.pager').hidden = false;
+    posters.observe(video);
+    visible.observe(video);
   });
-  select.hidden = false;
-  gallery.classList.add('ready');
-  show(fromHash() || studies[0]);
-  if (fromHash()) window.addEventListener('load', () => gallery.scrollIntoView(), {once: true});
 })();
